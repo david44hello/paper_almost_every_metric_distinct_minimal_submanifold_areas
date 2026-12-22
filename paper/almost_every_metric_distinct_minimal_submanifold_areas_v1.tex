@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,enumitem,xcolor,eso-pic,xurl}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={For Almost Every Metric, Different Minimal Submanifolds Have Different Areas},
+  pdfauthor={Dave Goel}
+}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\Met}{\mathrm{Met}(M)}\newcommand{\IV}{\mathcal{IV}}\newcommand{\Sc}{\mathcal S}\newcommand{\Tc}{\mathcal T}
+\newcommand{\U}{\mathcal U}\newcommand{\eps}{\varepsilon}\newcommand{\mass}[1]{\|#1\|(M)}
+\title{For Almost Every Metric, Different Minimal Submanifolds\\ Have Different Areas}
+\author{Dave Goel}
+\date{}
+\begin{document}\maketitle\thispagestyle{empty}
+\begin{center}\vspace{-2.0\baselineskip}\small \href{https://doi.org/10.5281/zenodo.25533821}{December 22, 2026, 16:00 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT}\end{center}\vspace{0.3\baselineskip}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT} and \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 16:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25533821}{doi:10.5281/zenodo.25533821} (latest \href{https://doi.org/10.5281/zenodo.25533820}{25533820}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv1/}{mv1}
+\end{itemize}}
+
+\begin{abstract}
+Can two different minimal submanifolds of a Riemannian manifold have the same area? We prove that for almost every metric on a closed connected manifold the answer is no. More precisely, the areas of the connected closed embedded minimal submanifolds, of all positive dimensions and codimensions together, are linearly independent over the rational numbers. Also two different geodesic nets with integer multiplicities have different lengths. Here almost every is meant in the sense of prevalence, and the same is true for a residual set of metrics. The proof is short. It reduces the problem to finitely many parameters and applies Sard's theorem, and it does not use White's bumpy metrics theorem. For hypersurfaces and residual sets of metrics, results of this kind are due to Marques and Neves and to Mazurowski.
+
+We apply the theorem to the min-max widths, a nonlinear analogue of the eigenvalues of the Laplacian. Uhlenbeck proved that for generic metrics all eigenvalues are simple. We prove a counterpart for the widths of curves in all dimensions, and of hypersurfaces in dimensions three to seven. For almost every metric the widths are pairwise different, and each of them is realized by exactly one geodesic net, respectively minimal hypersurface, with multiplicities. The widths are differentiable along each smooth path through such a metric, and a sequence of these unique minimal objects becomes equidistributed on average.
+\end{abstract}
+
+\section{Introduction}
+Let $M$ be a closed connected smooth manifold of dimension $n\ge2$. Can two different minimal submanifolds of $M$ have the same area? For special metrics this is common. On a round sphere all great circles have the same length, and on a flat torus closed geodesics come in families of parallel curves. We show that it does not happen for almost every metric, and that there is no other linear relation with rational coefficients between areas.
+
+Let $E$ be the Fr\'echet space of smooth symmetric $2$-tensors on $M$ and $\Met\subset E$ the open cone of Riemannian metrics. A Borel set $S\subset E$ is \emph{shy} if there is a compactly supported Borel probability measure $\mu$ on $E$ with $\mu(S-g)=0$ for every $g\in E$ \cite{Chr,HSY}. In finite dimensions these are the Borel null sets. Countable unions of shy sets are shy, and shy sets have empty interior. A property holds for \emph{almost every metric} if the metrics where it fails are contained in a shy Borel set. A subset of $\Met$ is \emph{residual} if it contains a countable intersection of dense open sets. Neither notion implies the other. We use the same words for functions in $C^\infty(M)$.
+
+An $m$-varifold is a Radon measure on the bundle $G_m$ of unoriented $m$-planes tangent to $M$. For a varifold $V$ let $\|V\|$ be its weight, a measure on $M$, and $\mass V$ its mass. We consider the following sets of stationary integral varifolds of $(M,g)$.
+\begin{itemize}
+\item $\Sc_1(g)$ is the set of all nonzero stationary integral $1$-varifolds. These are the finite geodesic networks with integer multiplicities \cite{AA}, or \emph{geodesic nets}.
+\item For $2\le m\le n-1$ let $\Sc_m(g)$ be the set of the varifolds $V_f$ of closed minimal immersions $f:\Sigma\to(M,g)$. Here $\Sigma$ is a nonempty closed $m$-manifold, not necessarily connected or orientable, and $V_f$ is the image of the area measure of $\Sigma$ under $x\mapsto df(T_x\Sigma)$. So $\mass{V_f}$ is the area of $f$, and multiplicities are counted.
+\end{itemize}
+In particular $\Sc_m(g)$ contains all finite sums $\sum_aq_a|\Sigma_a|$, where the $\Sigma_a$ are closed embedded minimal submanifolds and the $q_a$ are positive integers. Closed geodesics belong to $\Sc_1(g)$.
+
+\begin{theorem}\label{main}
+Let $\U$ be the set of all metrics $g$ with the following property.
+\begin{equation}\label{indep}
+\begin{split}
+&\text{If }V_1,\dots,V_N\in\Sc_1(g)\cup\dots\cup\Sc_{n-1}(g)\text{ and }c_1,\dots,c_N\in\Q\\
+&\text{satisfy }\textstyle\sum_ac_a\mass{V_a}=0,\text{ then }\textstyle\sum_ac_aV_a=0 .
+\end{split}
+\end{equation}
+Then $\U$ is residual, and its complement in $\Met$ is shy. The same holds in each conformal class: if $g_0\in\Met$, then the set of all $u\in C^\infty(M)$ with $e^{2u}g_0\in\U$ is residual in $C^\infty(M)$, and its complement is shy.
+\end{theorem}
+The sum in the conclusion is a signed measure on the disjoint union of $G_1,\dots,G_{n-1}$. So it says that $\sum_{a:m_a=m}c_aV_a=0$ for each $m$, where $m_a$ is the dimension of $V_a$.
+
+\begin{corollary}\label{cors}
+Let $g\in\U$.
+\begin{enumerate}
+\item[(a)] Two different elements of $\Sc_1(g)\cup\dots\cup\Sc_{n-1}(g)$ have different masses.
+\item[(b)] The areas of all connected closed embedded minimal submanifolds of $(M,g)$, of all dimensions from $1$ to $n-1$ together, are linearly independent over $\Q$.
+\item[(c)] The lengths of all primitive closed geodesics of $(M,g)$, up to orientation, are linearly independent over $\Q$.
+\item[(d)] Let $f_\tau:\Sigma\to M$, $\tau\in[0,1]$, be a smooth family of closed minimal immersions, $1\le\dim\Sigma\le n-1$. Then the varifold of $f_\tau$ does not depend on $\tau$.
+\item[(e)] For every $I>0$ the geodesic nets of length at most $I$, together with $V=0$, form a compact set that is homeomorphic to a compact subset of $\R$ of measure zero.
+\end{enumerate}
+\end{corollary}
+
+\paragraph{Widths.} For $1\le m\le n-1$ and $p\ge1$ let $\omega^m_p(g)$ be the $p$-width of mod $2$ $m$-cycles in $(M,g)$, see \cite{Gromov,Guth,LMN}. As in \cite[Section 2]{DE} the sweepouts take their values in the path component of zero of the space of cycles. These numbers are min-max values of area, and by the work of Almgren and Pitts each of them is the mass of a stationary integral varifold. For a varifold $V$ and $k\in E$ put
+\[
+ D_k(V)=\tfrac12\int\tr_Sk\,dV(x,S),
+\]
+where $\tr_Sk$ is the trace of $k|_S$ with respect to $g$. This is the derivative of the mass of $V$ if the metric moves in the direction $k$.
+
+\begin{theorem}\label{widths}
+Let $m=1$, or let $m=n-1$ and $3\le n\le7$. Let $g\in\U$ and $p\ge1$.
+\begin{enumerate}
+\item[(a)] There is exactly one $V_p(g)\in\Sc_m(g)$ with $\mass{V_p(g)}=\omega_p^m(g)$.
+\item[(b)] If $(g_t)$ is a smooth path of metrics with $g_0=g$, then $t\mapsto\omega_p^m(g_t)$ is differentiable at $t=0$ with derivative $D_k(V_p(g))$, where $k=\partial_tg_t|_{t=0}$.
+\item[(c)] $\omega_p^m(g)<\omega_{p+1}^m(g)$.
+\end{enumerate}
+\end{theorem}
+For $m=1$ each width is the length of exactly one geodesic net with multiplicities. For hypersurfaces $V_p(g)$ is a sum of disjoint closed embedded minimal hypersurfaces with multiplicities. Every closed minimal hypersurface, immersed or embedded and with multiplicities counted, whose area is $\omega_p^{n-1}(g)$, has the varifold $V_p(g)$.
+
+The widths are a nonlinear analogue of the eigenvalues of the Laplacian \cite{Gromov}. Uhlenbeck \cite{Uhl} proved that for a residual set of metrics all eigenvalues of the Laplacian are simple. So they are pairwise different, and each of them has only one eigenfunction up to a factor. Parts (a) and (c) are a counterpart for widths. Neither of them holds for all metrics. On the round $S^2$ of curvature one we have $\omega_1^1=\omega_2^1=\omega_3^1=2\pi$ \cite{CM}, and every great circle realizes these widths.
+
+\begin{theorem}\label{equi}
+Let $m$, $n$ be as in Theorem~\ref{widths}. There is a residual set $\U'\subset\U$ with shy complement in $\Met$ such that for each $g\in\U'$ there are integers $p_i\to\infty$ with
+\[
+ \lim_{q\to\infty}\frac{\sum_{i\le q}\int\tr_Sk\,dV_{p_i}(g)}{\sum_{i\le q}\omega^m_{p_i}(g)}=\frac mn\,\frac1{\vol_g(M)}\int_M\tr_gk\,d\vol_g
+\]
+for all continuous symmetric $2$-tensors $k$.
+\end{theorem}
+With $k=\varphi g$ this says that the measures $\|V_{p_i}(g)\|$ become equidistributed on average.
+
+\paragraph{Earlier results.} White's bumpy metrics theorem \cite{White,White2}, for geodesics due to Abraham and Anosov \cite{Abr,Anosov}, says that for a residual set of metrics no closed minimal immersion has a nontrivial Jacobi field. Staffa \cite{StaffaB} proved a version for embedded geodesic nets. For closed geodesics and a residual set of metrics it is known that the length spectrum is simple, see \cite{DJ} and the references there. For hypersurfaces and $3\le n\le7$ Marques and Neves \cite[Proposition 8.6]{MNM} approximate every bumpy metric by metrics for which the areas of the connected closed embedded minimal hypersurfaces of bounded area and index are linearly independent over $\Q$. Mazurowski \cite[Proposition 41]{Maz} deduces for a residual set of metrics that $2|\Sigma|$ is the only embedded minimal cycle of area $2\operatorname{area}(\Sigma)$, for each connected closed embedded minimal hypersurface $\Sigma$. Jiao and Zhu \cite[Theorem B]{JZ} show for a residual set of metrics that the area of a closed hypersurface of constant mean curvature that encloses half of the volume is not a rational combination of areas of closed embedded minimal hypersurfaces. For $3\le n\le5$ they deduce that a half-volume width lies strictly between $\omega^{n-1}_p$ and $\omega^{n-1}_{p+1}$ \cite[Theorem A]{JZ}. This implies part (c) of Theorem~\ref{widths} for hypersurfaces in these dimensions and a residual set of metrics. The perturbation in \cite{MNM} combined with \cite{White2} should give part (b) of Corollary~\ref{cors} for a fixed dimension $m$ and a residual set of metrics. We know of no earlier result of this kind for geodesic nets, or for almost every metric. Our proof is different. It does not show that minimal submanifolds are nondegenerate, and it does not need this.
+
+For residual sets of metrics and $3\le n\le7$ Marques, Neves and Song \cite{MNS} found an equidistributed sequence of connected closed embedded minimal hypersurfaces. Li and Staffa \cite{LS} did the same for geodesic nets and their weights if $n\le3$, and for all $n$ with the Weyl law of \cite{Staffa}. These results do not say that the sequence realizes widths. For almost every metric it is proved in \cite{DE} that varifolds realizing widths become equidistributed on average, in all dimensions and codimensions. We use this result for Theorem~\ref{equi}. Part (c) of Theorem~\ref{widths} uses the deformation theorem of \cite{DE}. Theorem~\ref{main} does not depend on \cite{DE}. For parts (a) and (b) of Theorem~\ref{widths} we refer to \cite{DE} only for a proof of the classical fact that the widths of curves are realized.
+
+\paragraph{Idea of the proof.} Let $g_t$ be a path of metrics. Near a given one, the minimal submanifolds for $g_t$ are the critical points of a smooth function $L(t,x)$ of $t$ and finitely many parameters $x$, and the critical value is the area. Suppose two of them have the same area for the same $t$. Then $(x,y)$ is a critical point of $L_1(t,\cdot)-L_2(t,\cdot)$ with value zero. By Sard's theorem, for almost every $t$ this is only possible if the derivatives in $t$ agree as well. So for almost every metric, submanifolds with equal area have the same first variation of area in every direction $k$, and then they are equal.
+
+\section{Preliminaries}
+We write $\partial_tg_t$ for the derivative of a path of metrics. If $f:\Sigma\to M$ is an immersion, then
+\begin{equation}\label{firstvar}
+ \frac{d}{dt}\operatorname{area}_{g_t}(f)=D_{\partial_tg_t}(V_f),
+\end{equation}
+where $V_f$ and the trace are taken with respect to $g_t$. If $k=\varphi g$ and $V$ has dimension $m$, then $D_k(V)=\frac m2\int\varphi\,d\|V\|$.
+
+\begin{lemma}\label{determine}
+Let $V_1,\dots,V_N\in\bigcup_m\Sc_m(g)$ and $c_a\in\R$. If $\sum_ac_aD_{\varphi g}(V_a)=0$ for all $\varphi\in C^\infty(M)$, then $\sum_ac_aV_a=0$.
+\end{lemma}
+\begin{proof}
+Let $m_a$ be the dimension of $V_a$. Since $D_{\varphi g}(V_a)=\frac{m_a}2\int\varphi\,d\|V_a\|$, the assumption says $\sum_ac_am_a\|V_a\|=0$. We have $\|V_a\|=\theta_a\mathcal H^{m_a}\llcorner S_a$ with a rectifiable set $S_a$ of finite $\mathcal H^{m_a}$ measure and an integer valued function $\theta_a>0$. Let $m$ be the smallest of the dimensions $m_a$. The union of the sets $S_a$ with $m_a=m$ is a null set for the weights of higher dimension. So the terms with $m_a=m$ add up to zero, and the common factor $m$ drops out. By induction $\sum_{m_a=m}c_a\|V_a\|=0$ for every $m$. For $\mathcal H^m$-almost every $x$ the sets $S_a$ with $m_a=m$ that contain $x$ have the same approximate tangent plane at $x$, and $\sum c_a\theta_a(x)=0$ over these $a$. Hence $\sum_{m_a=m}c_aV_a=0$.
+\end{proof}
+
+For $I\in\N$ let $\Sc_1^I(g)$ consist of $V=0$ and all $V\in\Sc_1(g)$ with $\mass V\le I$. For $m\ge2$ let $\Sc_m^I(g)$ consist of $V=0$ and all $V_f\in\Sc_m(g)$ for which the area of $f$ is at most $I$ and the second fundamental form satisfies $|A_f|\le I$. Then $\Sc_m(g)\cup\{0\}=\bigcup_I\Sc^I_m(g)$.
+
+\begin{lemma}\label{compact}
+If $g_j\to g$ in $\Met$ and $V_j\in\Sc_m^I(g_j)$, then a subsequence converges to some $V\in\Sc_m^I(g)$, and the masses converge.
+\end{lemma}
+\begin{proof}
+Masses converge because $G_m$ is compact. For $m=1$ and $g_j=g$ this is Allard's compactness theorem \cite[Theorem 6.4]{Allard}. The general case follows, as in \cite[Lemma 2.1]{DE}. Pass to a subsequence for which there is a smooth family $g(t)$, $|t|<1$, with $g(t)=g$ for $t\le0$ and $g(t)=g_j$ for $t$ near $2^{-j}$. In $M\times(-1,1)$ with the metric $dt^2+g(t)$ the slices $t=2^{-j}$ and $t=0$ are totally geodesic, and the theorem for a fixed metric applies to the $V_j$ in these slices.
+
+Let $m\ge2$ and $V_j=V_{f_j}$ with $f_j:\Sigma_j\to M$. The second fundamental forms of $f_j$ with respect to the fixed metric $g$ are bounded, and so are the areas. By the monotonicity formula the area of each component of $\Sigma_j$ is bounded below, so the number of components is bounded. Embed $(M,g)$ isometrically in a Euclidean space. We use the compactness theorem of Breuning \cite[Theorem 1.1]{Breuning}, for surfaces due to Langer \cite{Langer}, with an exponent $p>m$ and for each component. It is stated for immersions through a fixed point. This is no restriction, because the images lie in a compact set, and we can translate each component so that it contains the origin and pass to a subsequence for which the translations converge. So we may assume, after passing to a subsequence and composing with diffeomorphisms, that $\Sigma_j=\Sigma$ and $f_j\to f$ in $C^1$ for an immersion $f$. Locally the $f_j$ are graphs with bounded second derivatives that solve the minimal surface system for $g_j$. By elliptic regularity the graphs converge smoothly. So $f$ is a minimal immersion for $g$ with area at most $I$ and $|A_f|\le I$, and $V_{f_j}\to V_f$. If $\Sigma_j$ is empty for infinitely many $j$, then $V=0$.
+\end{proof}
+
+\begin{lemma}\label{charts}
+Let $(g_t)$ be a smooth path of metrics over an open interval $J$ and let $1\le m\le n-1$. There are countably many open sets $W_\alpha\subset J\times\R^{q_\alpha}$, $q_\alpha\ge0$, and functions $L_\alpha\in C^\infty(W_\alpha)$ such that for all $t\in J$ and $V\in\Sc_m(g_t)$ there are $\alpha$ and $x$ with $(t,x)\in W_\alpha$ and
+\begin{equation}\label{chart}
+\partial_xL_\alpha(t,x)=0,\qquad L_\alpha(t,x)=\mass V,\qquad\partial_tL_\alpha(t,x)=D_{\partial_tg_t}(V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Covering $J$ by countably many open intervals with compact closure in $J$ we may assume that all $g_t$ have injectivity radius greater than some $\rho>0$.
+
+Let $m=1$. We subdivide the segments of the network $V\in\Sc_1(g_t)$ until each of them is shorter than $\rho$. Then $V$ is determined by a finite graph, the multiplicities $n_e$ of its edges and the positions $x\in M^r$ of its $r$ vertices. For a fixed graph and fixed multiplicities let $L(t,x)=\sum_en_e\dist_{g_t}(x_e^-,x_e^+)$, where $x_e^\pm$ are the end points of the edge $e$. This is smooth on the open set where all these distances are positive and less than $\rho$. Since $V$ is stationary, $\partial_xL=0$. By \eqref{firstvar} for the edges, $\partial_tL=D_{\partial_tg_t}(V)$. There are countably many graphs with multiplicities, and $M^r$ is covered by finitely many charts.
+
+Let $m\ge2$ and let $f_0:\Sigma\to M$ be a closed minimal immersion for $g_{t_0}$. Let $\nu$ be its normal bundle for $g_{t_0}$, and for a small section $u$ of $\nu$ let $f_u(x)=\exp_{f_0(x)}u(x)$, with the exponential map of $g_{t_0}$. The map $\exp$ is a local diffeomorphism from a neighborhood of the zero section of $\nu$ to $M$. So an immersion $f$ that is $C^3$ close to $f_0$ lifts to this neighborhood, and there is a diffeomorphism $\psi$ of $\Sigma$ such that $f\circ\psi=f_u$ with $u$ small in $C^{2,\beta}$, $0<\beta<1$. We have $V_{f\circ\psi}=V_f$.
+
+Let $A(t,u)$ be the area of $f_u$ for $g_t$ and let $H(t,u)\in C^{0,\beta}(\nu)$ be the gradient of $A(t,\cdot)$ in $L^2(\nu)$. Here and below $L^2$ refers to $g_{t_0}$. Both are smooth functions of $(t,u)$ near $(t_0,0)$, $u\in C^{2,\beta}(\nu)$. The derivative of $H(t_0,\cdot)$ at $0$ is the Jacobi operator of $f_0$. It is elliptic and self-adjoint, with a kernel $K$ of finite dimension. Let $P$ be the $L^2$ projection onto the complement of $K$. By the implicit function theorem the solutions of $PH(t,u)=0$ near $(t_0,0)$ are $u=x+\xi(t,x)$ with $x\in K$ small and a smooth map $\xi$ into the complement of $K$. Put $L(t,x)=A(t,x+\xi(t,x))$. Now let $f_u$ be minimal for $g_t$, with $(t,u)$ near $(t_0,0)$. Then $H(t,u)=0$, so $u=x+\xi(t,x)$ for some $x$. Since the derivative of $A(t,\cdot)$ vanishes at $u$, we get $\partial_xL(t,x)=0$ and $\partial_tL(t,x)=\partial_tA(t,u)=D_{\partial_tg_t}(V_{f_u})$ by \eqref{firstvar}.
+
+This describes all pairs $(t,f)$ near $(t_0,f_0)$, where $f$ is a minimal immersion for $g_t$. There are countably many closed $m$-manifolds $\Sigma$ up to diffeomorphism, and for each of them the space of these pairs is a separable metric space for the $C^3$ topology on $f$. So countably many of the functions $L$ suffice.
+\end{proof}
+
+\begin{remark}
+We only cover the set of pairs $(t,f)$ by such families. We do not claim that it is a manifold, and multiple coverings need no special treatment.
+\end{remark}
+
+\begin{lemma}\label{sardsmooth}
+Let $W\subset\R\times\R^q$ be open, $q\ge0$, and $L\in C^\infty(W)$. The set of all $t$ for which there is an $x$ with $(t,x)\in W$, $L(t,x)=0$, $\partial_xL(t,x)=0$ and $\partial_tL(t,x)\ne0$ has measure zero.
+\end{lemma}
+\begin{proof}
+Near such a point $\{L=0\}$ is the graph $t=\tau(x)$ of a smooth function, and $\partial_xL=0$ gives $d\tau(x)=0$. So $t$ is a critical value of $\tau$. By Sard's theorem these form a null set, and countably many such graphs suffice.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+Let $(k_i)_{i\ge1}$ be a dense sequence in $E$. For $N,I,i\in\N$, $c\in\Z^N$ and $m_1,\dots,m_N\in\{1,\dots,n-1\}$ let $R$ be the set of all $g\in\Met$ for which there are $V_a\in\Sc_{m_a}^I(g)$, $1\le a\le N$, with
+\begin{equation}\label{bad}
+\sum_ac_a\mass{V_a}=0\qquad\text{and}\qquad\Bigl|\sum_ac_aD_{k_i}(V_a)\Bigr|\ge\frac1I .
+\end{equation}
+There are countably many sets $R$.
+
+\emph{The union of the sets $R$ is $\Met\setminus\U$.} Let $g\in\Met\setminus\U$. After multiplying by a common denominator we have $V_a\in\Sc_{m_a}(g)$ and $c\in\Z^N$ with $\sum_ac_a\mass{V_a}=0$ and $\sum_ac_aV_a\neq0$. By Lemma~\ref{determine} there is $\varphi$ with $\sum_ac_aD_{\varphi g}(V_a)\ne0$, and by density $\sum_ac_aD_{k_i}(V_a)\ne0$ for some $i$. So \eqref{bad} holds for large $I$. Conversely, \eqref{bad} contradicts \eqref{indep}, because $\sum_ac_aV_a=0$ implies $\sum_ac_aD_{k_i}(V_a)=0$. Terms with $V_a=0$ can be omitted.
+
+\emph{$R$ is closed in $\Met$, and so it is a Borel set in $E$.} This follows from Lemma~\ref{compact}, because $D_{k_i}(V)$ depends continuously on $V$ and on the metric.
+
+\emph{$R$ is shy.} Let $\mu$ be the image of Lebesgue measure on $[0,1]$ under $t\mapsto tk_i$. Let $g_0\in E$ and $g_t=g_0+tk_i$. We have to show that $\{t\in[0,1]:g_t\in R\}$ is a null set. The set of $t\in\R$ with $g_t\in\Met$ is an open interval or empty, because $\Met$ is open and convex. On this interval we apply Lemma~\ref{charts} for $m=m_1,\dots,m_N$. If $g_t\in R$ and $V_1,\dots,V_N$ are as in \eqref{bad}, then after omitting the terms with $V_a=0$ there are $\alpha_a$ and $x_a$ with \eqref{chart} for $V_a$. Put
+\[
+ L(t,x_1,\dots,x_N)=\sum_ac_aL_{\alpha_a}(t,x_a).
+\]
+At the given point $L=0$, the derivative of $L$ in $(x_1,\dots,x_N)$ is zero, and $\partial_tL=\sum_ac_aD_{k_i}(V_a)\neq0$. By Lemma~\ref{sardsmooth} the set of these $t$ has measure zero for each choice of $(\alpha_1,\dots,\alpha_N)$, and there are countably many choices.
+
+\emph{Conclusion.} So $\Met\setminus\U$ is a countable union of closed shy sets. Shy sets have empty interior, so each of these sets is nowhere dense. Hence $\U$ is residual with shy complement.
+
+In a conformal class we argue in the same way. Let $(\varphi_i)$ be dense in $C^\infty(M)$, and let $R'$ be the set of all $u\in C^\infty(M)$ such that \eqref{bad} holds for $g=e^{2u}g_0$ with $\varphi_ig$ in place of $k_i$. By Lemma~\ref{determine} the union of these sets is the set of $u$ with $e^{2u}g_0\notin\U$. They are closed. For the path $g_t=e^{2(u+t\varphi_i)}g_0$ we have $\partial_tg_t=2\varphi_ig_t$, so the segments $\{t\varphi_i:0\le t\le1\}$ show that the sets $R'$ are shy. \qed
+
+\begin{proof}[Proof of Corollary~\ref{cors}]
+(a) If $\mass V=\mass{V'}$, then $V-V'=0$ by \eqref{indep}.
+
+(b) Let $\Sigma_1,\dots,\Sigma_N$ be different connected closed embedded minimal submanifolds with $\sum_ac_a\operatorname{area}(\Sigma_a)=0$, $c_a\in\Q$. By \eqref{indep} we have $\sum_{m_a=m}c_a|\Sigma_a|=0$ for each $m$. Fix $a$ with $m_a=m$. If $b\ne a$ and $m_b=m$, then $\Sigma_a\cap\Sigma_b$ has empty interior in $\Sigma_a$. Otherwise unique continuation gives $\Sigma_a\subset\Sigma_b$, so $\Sigma_a$ is open and closed in $\Sigma_b$ and $\Sigma_a=\Sigma_b$. So a nonempty open subset of $\Sigma_a$ does not meet the other $\Sigma_b$ with $m_b=m$, and $c_a=0$.
+
+(c) Two different primitive closed geodesics meet in finitely many points, and a primitive closed geodesic has finitely many self-intersections. Now argue as in (b).
+
+(d) The first variation of area vanishes at $f_\tau$, so the area of $f_\tau$ does not depend on $\tau$. Use (a). For $m=1$ the varifolds of closed geodesics belong to $\Sc_1(g)$.
+
+(e) This set is compact by Lemma~\ref{compact}. By (a) the mass is an injective continuous function on it, hence a homeomorphism onto its image. By Lemma~\ref{charts} for the constant path the image consists of $0$ and critical values of countably many smooth functions. So it has measure zero by Sard's theorem.
+\end{proof}
+
+\section{Widths}
+In this section $m=1$, or $m=n-1$ and $3\le n\le7$, and we write $\omega_p=\omega_p^m$. If $\delta\ge0$ and $g\le g'\le(1+\delta)^2g$, then $\omega_p(g)\le\omega_p(g')\le(1+\delta)^m\omega_p(g)$, because masses satisfy the same inequalities. So $\omega_p$ is continuous on $\Met$ and locally Lipschitz along smooth paths. We have $\omega_p(g)>0$.
+
+Let $\Tc_p(g)$ be the following set of varifolds $V\in\Sc_m(g)$ with $\mass V=\omega_p(g)$. For $m=1$ we take all of them. For $m=n-1$ we take those of the form $V=\sum_aq_a|\Sigma_a|$ with integers $q_a\ge1$ and disjoint connected closed embedded minimal hypersurfaces $\Sigma_a$ such that $\bigcup_a\Sigma_a$ has Morse index at most $p$. Then $\Tc_p(g)\ne\emptyset$, and
+\begin{equation}\label{T}
+\text{if }g_j\to g\text{ and }V_j\in\Tc_p(g_j),\text{ then a subsequence of }(V_j)\text{ converges to some }V\in\Tc_p(g).
+\end{equation}
+For $m=1$ the first statement is due to Almgren and Pitts \cite{Pitts}, and it is \cite[Theorem 1.6]{DE} for a constant path. The second is Lemma~\ref{compact}. For $m=n-1$ the first statement is \cite[Proposition 2.2]{IMN}, based on the index bound in \cite{MNI}, whose proof uses bumpy metrics, and the regularity theory of Pitts \cite{Pitts} and Schoen and Simon \cite{SS}. The second follows from Sharp's compactness theorem for converging metrics \cite[Theorem A.6]{Sharp}, which is proved like \cite[Theorem 2.3]{Sharp}, applied to the components $\Sigma_a$. Their number and the multiplicities $q_a$ are bounded by the monotonicity formula, and by the maximum principle their limits are disjoint or equal. The index of a disjoint union is the sum of the indices, and by \cite[Theorem A.6]{Sharp} the index of a component does not increase in the limit. One can also take for $\Tc_p(g)$ the set that is denoted by $\Sc_p(g)$ in \cite[Section 2]{DE}. It consists of elements of our set $\Sc_m(g)$, it is not empty, and it satisfies \eqref{T}, by \cite[Theorem 1.6 and (2)]{DE}. Its definition uses stability in annuli in place of the index. Then bumpy metrics are not needed.
+
+Part (a) of Theorem~\ref{widths} now follows from Corollary~\ref{cors} (a). We prove (c) at the end of the section. For part (b) we need a version of Lemma~\ref{sardsmooth} in which one of the two functions is not smooth.
+
+\begin{lemma}\label{sardrough}
+Let $q\ge0$, let $W\subset\R\times\R^q$ be open and $L\in C^\infty(W)$, and let $\omega$ be a real function on an interval. Let $Z$ be the set of all $t$ at which $\omega$ is differentiable and for which there is an $x$ with $(t,x)\in W$ and
+\begin{equation}\label{critpt}
+\partial_xL(t,x)=0,\qquad L(t,x)=\omega(t),\qquad\partial_tL(t,x)\neq\omega'(t).
+\end{equation}
+Then $Z$ has measure zero.
+\end{lemma}
+\begin{proof}
+We use induction on $q$. If $q=0$, then $L-\omega$ vanishes on $Z$ and has nonzero derivative there. So $Z$ consists of isolated points and is countable.
+
+Let $q\ge1$. For each $t\in Z$ choose $x(t)$ as in \eqref{critpt}. We divide $Z$ into two parts.
+
+\emph{First part: some derivative $\partial_x^\beta L$ with $1\le|\beta|\le q$ is not zero at $(t,x(t))$.} Take $\beta$ of minimal order. Then $|\beta|\ge2$. Write $\partial^\beta_x=\partial_{x_i}\partial_x^\alpha$ and $w=\partial_x^\alpha L$. At $(t,x(t))$ we have $w=0$ and $\partial_{x_i}w\ne0$. Near this point $\{w=0\}$ is a smooth graph $x_i=\xi(t,\hat x)$, where $\hat x\in\R^{q-1}$ denotes the other variables. Let $\hat L(t,\hat x)$ be the restriction of $L$ to this graph. Since $\partial_xL=0$ at the point, $\hat L$ satisfies \eqref{critpt} there, with the same derivative in $t$. Countably many such graphs suffice for all $t$ in the first part, so it has measure zero by induction.
+
+\emph{Second part $Z_\infty$: all derivatives $\partial^\beta_xL$ with $1\le|\beta|\le q$ vanish at $(t,x(t))$.} We may assume that $x(Z_\infty)$ is bounded, since $Z_\infty$ is a countable union of sets with this property. Let $t\in Z_\infty$ and $x=x(t)$. For $t'\in Z_\infty$ and $x'=x(t')$, if $(t',x')$ is close to $(t,x)$, Taylor's formula gives
+\[
+\omega(t')-\omega(t)=\bigl[L(t',x')-L(t,x')\bigr]+\bigl[L(t,x')-L(t,x)\bigr]=\bigl(\partial_tL(t,x)+o(1)\bigr)(t'-t)+O\bigl(|x'-x|^{q+1}\bigr).
+\]
+If there were $C<\infty$ and a sequence $t'\to t$ in $Z_\infty\setminus\{t\}$ with $|x'-x|^q\le C|t'-t|$, then the last term would be $o(|t'-t|)$ and $\omega'(t)=\partial_tL(t,x)$, against \eqref{critpt}. So for every $t\in Z_\infty$
+\begin{equation}\label{fast}
+|t'-t|=o\bigl(|x(t')-x(t)|^q\bigr)\qquad\text{as }t'\to t\text{ in }Z_\infty .
+\end{equation}
+We show that \eqref{fast} implies $|Z_\infty|=0$. Lebesgue outer measure is continuous along increasing sequences of sets. So it suffices to consider, for $k\in\N$ and an interval $I$ of length less than $1/k$, the set $Y$ of all $t\in Z_\infty\cap I$ with $|t'-t|\le|x(t')-x(t)|^q$ for all $t'\in Z_\infty$ with $|t'-t|<1/k$. Let $\eps>0$, and let $Y_l$ be the set of $t\in Y$ such that $|t'-t|\le\eps|x(t')-x(t)|^q$ for all $t'\in Y$ with $|x(t')-x(t)|<1/l$. Let $t\in Y$. If $t'\in Y$ and $x(t')$ is close to $x(t)$, then $t'$ is close to $t$ by the definition of $Y$, and \eqref{fast} applies. Hence $Y=\bigcup_lY_l$. Cover the bounded set $x(Y)$ by at most $Cs^{-q}$ cubes of side $s$, where $\sqrt q\,s<1/l$. The points $t\in Y_l$ with $x(t)$ in one cube have mutual distance at most $\eps(\sqrt q\,s)^q$. So $|Y_l|\le C'\eps$ with $C'$ independent of $l$ and $\eps$. Now $l\to\infty$ and then $\eps\to0$ give $|Y|=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{widths} (b)]
+Let $(g_t)$ be a smooth path over an open interval that contains $0$, with $g_0=g\in\U$, and let $\omega(t)=\omega_p(g_t)$. By Lemma~\ref{charts} and Lemma~\ref{sardrough}, for almost every $t$ the function $\omega$ is differentiable at $t$ and $\omega'(t)=D_{\partial_tg_t}(V)$ for all $V\in\Sc_m(g_t)$ with $\mass V=\omega(t)$. Choose $V_t\in\Tc_p(g_t)$. By \eqref{T} and part (a) $V_t\to V_p(g)$ as $t\to0$. So $\omega'(t)\to D_k(V_p(g))$ as $t\to0$ outside a null set. Since $\omega$ is Lipschitz near $0$, it is the integral of its derivative, and the claim follows.
+\end{proof}
+
+\paragraph{Widths are pairwise different.} We use the notation of \cite[Sections 2 and 4]{DE}: $\mathcal Z$ is the space of mod $2$ integral $m$-cycles, $\mathbf M(T)$ is the mass and $|T|$ the varifold of a cycle $T$, $\mathcal F$ is the flat norm, $\mathbf F$ is Pitts' metric on varifolds, and $\lambda$ is the cohomology class of degree $n-m\ge1$ that defines sweepouts. It lives on the path component of zero in $\mathcal Z$, where all sweepouts take their values. The argument is that of Lusternik and Schnirelmann. For hypersurfaces see \cite[Theorem 6.1]{MN}.
+
+\begin{proof}[Proof of Theorem~\ref{widths} (c)]
+Let $g\in\U$. Clearly $\omega_p(g)\le\omega_{p+1}(g)$. Suppose that these two numbers are equal, and call them $\omega$. By part (a) $V=V_p(g)$ is the only element of $\Sc_m(g)$ with mass $\omega$. Let $N=2(n-m)(p+1)+1$.
+
+\emph{Step 1: cycles near $V$.} Let $\mathcal C$ be the set of all $T\in\mathcal Z$ whose support is contained in that of $V$. This support is a finite graph or a finite union of disjoint closed hypersurfaces. By the constancy theorem $\mathcal C$ is finite. For each $\eps>0$ there is $\delta>0$ such that $\mathbf F(|T|,V)\le\delta$ implies $\mathcal F(T-T_0)<\eps$ for some $T_0\in\mathcal C$. Otherwise there are $T_j$ with $|T_j|\to V$ and flat distance at least $\eps$ from $\mathcal C$. A subsequence converges in the flat norm to a cycle $T$. Mass is lower semicontinuous on open sets, so $T\in\mathcal C$, a contradiction.
+
+We fix $\eps$ so small that the $\eps$-neighborhoods of the elements of $\mathcal C$ are disjoint, and that two flat-continuous maps on a subcomplex of a cubical subdivision of $[0,1]^N$ are homotopic if their flat distance is less than $\eps$ \cite[(T3)]{DE}. Let $\delta$ be the corresponding number. If $\Phi$ is a flat-continuous map on such a subcomplex $Y$ and $\mathbf F(|\Phi(x)|,V)\le\delta$ for all $x\in Y$, then $\Phi$ is homotopic to a constant map on each component of $Y$, and $\Phi^*\lambda=0$.
+
+\emph{Step 2: sweepouts away from $V$.} For $j\in\N$ there is a mass-continuous $(p+1)$-sweepout $\Phi_j$ on a subcomplex $X_j$ of a cubical subdivision of $[0,1]^N$ with $\mathbf M(\Phi_j)\le\omega+1/j$, see \cite[Lemma 2.25]{Staffa} and \cite[(D)]{DE}. Let $\hat h$ and $h$ be the tightening maps in \cite[(T4)]{DE}. By \cite[(T1)]{DE} there is a mass-continuous map $\Phi_j'$, homotopic to $\hat h\circ\Phi_j$, such that $\mathbf M(\Phi_j')\le\omega+2/j$ and $\mathbf F(|\Phi_j'(x)|,h(|\Phi_j(x)|))\le1/j$ for all $x$. We subdivide $X_j$ until $\mathbf F(|\Phi_j'|,V)$ varies by at most $\delta/2$ on each cell. Let $Y_j$ be the union of the closed cells that contain a point $x$ with $\mathbf F(|\Phi_j'(x)|,V)\le\delta/2$, and let $Z_j$ be the union of all other closed cells. By Step 1 the class $\Phi_j'^*\lambda$ vanishes on $Y_j$. If its $p$-th power vanished on $Z_j$, then its $(p+1)$-st power would vanish on $Y_j\cup Z_j=X_j$, which is false. So the restriction of $\Phi_j'$ to $Z_j$ is a $p$-sweepout, and $\mathbf F(|\Phi_j'(x)|,V)>\delta/2$ for all $x\in Z_j$.
+
+\emph{Step 3: deformation.} Let $\mathcal K$ be the compact set of all stationary varifolds $V'$ of mass $\omega$ with $\mathbf F(V',V)\ge\delta/2$. By part (a) no element of $\mathcal K$ belongs to $\Sc_m(g)$, and $\Sc_m(g)$ contains the class $\mathcal V_{p+1}(g)$ of \cite[Section 2]{DE}. So by \cite[Lemma 2.1 (E)]{DE}, applied with $p+1$, each $V'\in\mathcal K$ has an admissible family of $3^N$ annuli in none of which it is almost minimizing. Hence \cite[Proposition 4.2]{DE}, with $p+1$ in place of $p$, applies to $\mathcal K$. Let $r,\kappa>0$ be its constants.
+
+There is $\kappa'>0$ such that for large $j$ and $x\in Z_j$ the inequality $\mathbf M(\Phi_j'(x))\ge\omega-\kappa'$ implies $\mathbf F(|\Phi_j'(x)|,\mathcal K)\le r$. Otherwise, after passing to a subsequence, there are $x_j\in Z_j$ such that $|\Phi_j'(x_j)|$ converges to some $V'$ of mass $\omega$ with $\mathbf F(V',\mathcal K)\ge r$ and $\mathbf F(V',V)\ge\delta/2$, and $|\Phi_j(x_j)|$ converges to some $V''$ of mass at most $\omega$. Then $h(V'')=V'$ has mass $\omega$. Since $h$ decreases the mass of all varifolds that are not stationary, $V''$ is stationary and $V'=h(V'')=V''$. So $V'\in\mathcal K$, a contradiction. If $\mathcal K$ is empty, this shows $\mathbf M(\Phi_j')<\omega-\kappa'$ on $Z_j$ for large $j$.
+
+Apply \cite[Proposition 4.2]{DE} to the restriction of $\Phi_j'$ to $Z_j$ with $\varrho=\kappa'/2$. The resulting map is homotopic to it, so it is a $p$-sweepout. For large $j$ its mass is at most $\max\{\omega-\kappa'/2,\ \omega+2/j-\kappa\}<\omega$. This contradicts $\omega=\omega_p(g)$.
+\end{proof}
+
+\section{Equidistribution}
+\begin{proof}[Proof of Theorem~\ref{equi}]
+We use the proof of \cite[Theorem 1.1]{DE}. It is based on the Weyl law for the widths, which for $m=n-1$ is due to Liokumovich, Marques and Neves \cite{LMN} and for $m=1$ to Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}. In \cite[Section 5]{DE} there is a function $d(g,\lambda)\ge0$, continuous in the metric $g$ and in the probability measure $\lambda$ on $G_m$, that vanishes if and only if
+\[
+ \int\tr_Sk\,d\lambda=\frac mn\frac1{\vol_g(M)}\int_M\tr_gk\,d\vol_g\qquad\text{for all continuous }k .
+\]
+Let $\mathcal G$ be the set of metrics $g$ such that for all $i,j\in\N$ there is a finite convex combination $\lambda$ of measures $V/\omega_p(g)$ with $p\ge j$, $V\in\Sc_m(g)$ and $\mass V=\omega_p(g)$, such that $d(g,\lambda)<1/i$. The proof in \cite{DE} shows that the complement of $\mathcal G$ in $\Met$ is contained in a shy Borel set. For $m=n-1$ note that the varifolds used in \cite{DE} belong to $\Sc_m(g)$, since $n\le7$.
+
+Let $\U'=\U\cap\mathcal G$. For $g\in\U$ the only choice is $V=V_p(g)$. So for $g\in\U'$ there are $p_i\to\infty$ as in Theorem~\ref{equi} by \cite[Lemma 5.1]{DE}. It remains to show that $\U'$ is residual. By Section 3 the set $\U$ is a countable intersection of open sets. By \eqref{T} and uniqueness the maps $g\mapsto V_p(g)$ are continuous on $\U$. So for fixed $i$, $j$ the metrics $g\in\U$ for which some finite convex combination $\lambda$ of the measures $V_p(g)/\omega_p(g)$, $p\ge j$, satisfies $d(g,\lambda)<1/i$ form a relatively open subset of $\U$. Hence $\U'$ is a countable intersection of open subsets of $\Met$. Its complement is contained in a shy set, so $\U'$ is dense, and therefore residual.
+\end{proof}
+
+\section{Remarks}
+\begin{remark}[Local form]
+Fix $g_0\in\Met$ and an open set $U\subset M$, and consider only the metrics $g_0+h$, where $h$ vanishes outside $U$. The same proof, with tensors $k_i$ that vanish outside $U$, shows the following for almost every such metric and for a residual set of them: if $\sum_ac_a\mass{V_a}=0$ as in \eqref{indep}, then $\sum_ac_aV_a=0$ over $U$.
+\end{remark}
+\begin{remark}[Other min-max values]
+The proof of Theorem~\ref{widths} (a) and (b) uses only that $\omega_p$ is locally Lipschitz along smooth paths, that $\Tc_p(g)$ is never empty, and \eqref{T}. So it applies to other min-max values of length or area, if they are the masses of elements of $\Sc_m(g)$ for which these properties hold.
+\end{remark}
+\begin{remark}[Singular varifolds]
+We do not know whether Theorem~\ref{widths} (a) holds for $2\le m\le n-2$, or for $m=n-1$ and $n\ge8$, if $\Sc_m(g)$ is replaced by the set of all stationary integral $m$-varifolds. The widths are then realized by varifolds that may be singular, and we know of no description of the stationary varifolds near a singular one by finitely many parameters. This is the only place where the proof of (a) fails for the class of varifolds in \cite[Section 2]{DE}. For (c) one also needs that only finitely many cycles are supported in the support of $V$.
+\end{remark}
+\begin{remark}[Nondegeneracy]
+Corollary~\ref{cors} (d) excludes smooth families of closed minimal immersions with varying varifolds for $g\in\U$. We do not claim that Jacobi fields are excluded. For residual sets of metrics this is White's theorem.
+\end{remark}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}\small
+\bibitem{Abr} R. Abraham, Bumpy metrics, Global Analysis, Proc. Sympos. Pure Math. 14, Amer. Math. Soc., 1970, 1--3.
+\bibitem{Allard} W. K. Allard, On the first variation of a varifold, Ann. of Math. 95 (1972), 417--491.
+\bibitem{AA} W. K. Allard, F. J. Almgren, The structure of stationary one dimensional varifolds with positive density, Invent. Math. 34 (1976), 83--97.
+\bibitem{Anosov} D. V. Anosov, Generic properties of closed geodesics, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982), 675--709.
+\bibitem{Breuning} P. Breuning, Immersions with bounded second fundamental form, J. Geom. Anal. 25 (2015), 1344--1386.
+\bibitem{CM} O. Chodosh, C. Mantoulidis, The $p$-widths of a surface, Publ. Math. Inst. Hautes \'Etudes Sci. 137 (2023), 245--342.
+\bibitem{Chr} J. P. R. Christensen, On sets of Haar measure zero in abelian Polish groups, Israel J. Math. 13 (1972), 255--260.
+\bibitem{DE} D. Goel, Density and equidistribution of minimal submanifolds in every codimension for almost every metric, preprint, 2026, doi:10.5281/zenodo.25530726.
+\bibitem{DJ} D. Dolgopyat, D. Jakobson, On small gaps in the length spectrum, J. Mod. Dyn. 10 (2016), 339--352.
+\bibitem{Gromov} M. Gromov, Dimension, nonlinear spectra and width, Lecture Notes in Math. 1317, Springer, 1988, 132--184.
+\bibitem{Guth} L. Guth, Minimax problems related to cup powers and Steenrod squares, Geom. Funct. Anal. 18 (2009), 1917--1987.
+\bibitem{GL} L. Guth, Y. Liokumovich, Parametric inequalities and Weyl law for the volume spectrum, Geom. Topol. 29 (2025), 863--902.
+\bibitem{HSY} B. R. Hunt, T. Sauer, J. A. Yorke, Prevalence: a translation-invariant ``almost every'' on infinite-dimensional spaces, Bull. Amer. Math. Soc. 27 (1992), 217--238.
+\bibitem{IMN} K. Irie, F. C. Marques, A. Neves, Density of minimal hypersurfaces for generic metrics, Ann. of Math. 187 (2018), 963--972.
+\bibitem{JZ} X. Jiao, H. Zhu, Interlacing of the volume and half-volume spectra, arXiv:2611.07801.
+\bibitem{Langer} J. Langer, A compactness theorem for surfaces with $L_p$-bounded second fundamental form, Math. Ann. 270 (1985), 223--234.
+\bibitem{LS} X. Li, B. Staffa, On the equidistribution of closed geodesics and geodesic nets, Trans. Amer. Math. Soc. 376 (2023), 8825--8855.
+\bibitem{LMN} Y. Liokumovich, F. C. Marques, A. Neves, Weyl law for the volume spectrum, Ann. of Math. 187 (2018), 933--961.
+\bibitem{MN} F. C. Marques, A. Neves, Existence of infinitely many minimal hypersurfaces in positive Ricci curvature, Invent. Math. 209 (2017), 577--616.
+\bibitem{MNI} F. C. Marques, A. Neves, Morse index and multiplicity of min-max minimal hypersurfaces, Camb. J. Math. 4 (2016), 463--511.
+\bibitem{MNM} F. C. Marques, A. Neves, Morse index of multiplicity one min-max minimal hypersurfaces, Adv. Math. 378 (2021), 107527.
+\bibitem{MNS} F. C. Marques, A. Neves, A. Song, Equidistribution of minimal hypersurfaces for generic metrics, Invent. Math. 216 (2019), 421--443.
+\bibitem{Maz} L. Mazurowski, CMC doublings of minimal surfaces via min-max, J. Geom. Anal. 32 (2022), 104, arXiv:2010.01094.
+\bibitem{Pitts} J. T. Pitts, Existence and regularity of minimal surfaces on Riemannian manifolds, Princeton University Press, 1981.
+\bibitem{SS} R. Schoen, L. Simon, Regularity of stable minimal hypersurfaces, Comm. Pure Appl. Math. 34 (1981), 741--797.
+\bibitem{Sharp} B. Sharp, Compactness of minimal hypersurfaces with bounded index, J. Differential Geom. 106 (2017), 317--339.
+\bibitem{Staffa} B. Staffa, Weyl law for $1$-cycles, arXiv:2410.23192.
+\bibitem{StaffaB} B. Staffa, Bumpy metrics theorem for geodesic nets, J. Topol. Anal. 17 (2025), 1013--1044, arXiv:2107.12446.
+\bibitem{Uhl} K. Uhlenbeck, Generic properties of eigenfunctions, Amer. J. Math. 98 (1976), 1059--1078.
+\bibitem{White} B. White, The space of minimal submanifolds for varying Riemannian metrics, Indiana Univ. Math. J. 40 (1991), 161--200.
+\bibitem{White2} B. White, On the bumpy metrics theorem for minimal submanifolds, Amer. J. Math. 139 (2017), 1149--1155.
+\end{thebibliography}
+\end{document}
