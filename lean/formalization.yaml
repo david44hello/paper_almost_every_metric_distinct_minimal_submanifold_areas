@@ -1,0 +1,160 @@
+version: v0.4
+project:
+  name: >-
+    For almost every metric, different minimal submanifolds have different areas
+  description: >-
+    Ten compared theorems on the areas of minimal submanifolds of a closed connected Riemannian manifold of
+    dimension n at least 2. For a residual set of metrics whose complement is shy, every linear relation with
+    rational coefficients between the masses of nonzero stationary integral 1-varifolds and of closed minimal
+    immersions of dimensions 2 to n-1 is a relation between the varifolds. The same holds for the smooth
+    functions u with exp(2u) g_0 in place of the metric. So for almost every metric the areas of the connected
+    closed embedded minimal submanifolds, of all dimensions from 1 to n-1 together, are linearly independent
+    over the rational numbers. These results on almost every metric are proved from three published theorems,
+    which are hypotheses: the solvability of the Laplace equation on closed manifolds, the interior Schauder
+    estimate, and the structure of stationary integral 1-varifolds. For one metric with this property
+    four statements are proved without published theorems as hypotheses. Two different varifolds of these kinds
+    have different masses. The areas of the connected closed embedded minimal submanifolds are linearly
+    independent over the rational numbers. So are the lengths of primitive closed geodesics of which no two
+    agree up to the starting point and the orientation. The varifold of a closed minimal immersion does not
+    change along a smooth family of such immersions. A fifth statement uses Allard's compactness theorem and the
+    structure theorem: the geodesic nets of length at most I, for I at least 0, together with the zero varifold,
+    form a compact set that is homeomorphic to a compact subset of the real line of measure zero. Three
+    theorems are about the min-max widths of cycles of codimension one, modulo 2, for 2 <= n <= 7. First, for a
+    metric with the property each width is the mass of exactly one of these varifolds. Second, at such a metric
+    each width is differentiable along every smooth path. Third, for almost every metric a sequence of these
+    varifolds is equidistributed on average. The first uses two published theorems as hypotheses, that the
+    widths are realized by minimal hypersurfaces and by closed geodesics. The second uses these two, the three
+    theorems named at the beginning and a compactness theorem for minimal hypersurfaces. The third uses these
+    six and the Weyl law for the widths.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DG, math.AP]
+  msc2020: [53C42, 53A10, 49Q05, 58E12, 58K05]
+sources:
+- title: "For almost every metric, different minimal submanifolds have different areas"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25533821
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25533821
+  relationship: formalizes
+  note: >-
+    Preprint, December 22, 2026, version 1. The formalization covers Theorem 1.1, the main sentence of the
+    abstract on areas, Corollary 1.2, and in codimension one Theorem 1.3 (a), (b) and Theorem 1.4. Not covered
+    are Theorem 1.3 (c) and the widths of curves in manifolds of dimension at least 3.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    For almost every metric, different minimal submanifolds have different areas
+  abstract: >-
+    Machine-checked proofs that, for almost every Riemannian metric on a closed connected manifold of dimension
+    n at least 2 in the sense of prevalence, and for a residual set of metrics, linear relations with rational
+    coefficients between areas of closed minimal submanifolds of dimensions 1 to n-1 are relations between the
+    varifolds. In particular the areas of the connected closed embedded minimal submanifolds are linearly
+    independent over the rational numbers, and geodesic nets with different varifolds have different lengths.
+    The proof reduces the problem to finitely many parameters and applies Sard's theorem. The Fredholm property
+    of the linearization, the smoothness of the solutions, unique continuation and the countability of closed
+    manifolds are proved in the library. Three published theorems on the Laplace equation, on elliptic estimates
+    and on stationary networks are hypotheses. The first two give the Fredholm property and the smoothness in
+    dimensions m at least 2. Corollary 1.2 (e) also has Allard's compactness theorem as a hypothesis. The
+    theorem is applied to the min-max widths of cycles of codimension one in dimensions 2 to 7. For a metric
+    with the property each width is realized by exactly one element, and it is differentiable at this metric
+    along every smooth path. For almost every metric a sequence of these elements is equidistributed on
+    average. The widths are defined from families of boundaries, and four more published
+    theorems are hypotheses: the realization of the widths by minimal hypersurfaces and by closed geodesics,
+    the compactness of minimal hypersurfaces with bounded area and index, and the Weyl law for the widths.
+status:
+  completeness: complete
+  scope: >-
+    The ten compared theorems state Theorem 1.1, the main sentence of the abstract on areas, Corollary 1.2
+    (a) to (e), and in codimension one, for dimensions n from 2 to 7, Theorem 1.3 (a), (b) and Theorem 1.4.
+    Theorem 1.1 and the sentence of the abstract have three published theorems as hypotheses, Corollary 1.2 (e)
+    and Theorem 1.3 (a) have two, Theorem 1.3 (b) has six and Theorem 1.4 has seven. Theorem 1.3 (c) and the
+    widths of curves for n at least 3 are not covered. CLAIM_MAP.tsv and WHAT_TO_READ.md give the details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Minimal immersions are immersions whose area is critical under all smooth variations, and closed geodesics
+    are smooth periodic curves of constant positive speed whose energy is critical. The proof of Theorem 1.1 in
+    Lean does not use the compactness lemma of the paper (Lemma 2.2). Corollary 1.2 (e) has its case of one
+    metric and dimension 1 as a hypothesis. Closed sets come from the Fredholm property of the linearization.
+    Theorems 1.3 (a), (b) and 1.4 are stated in codimension one only. The widths are defined with boundaries of
+    Borel sets, with Hausdorff measure as the mass and finite simplicial complexes as parameter spaces. The
+    paper derives Theorem 1.4 from another paper of the author. In Lean it is proved without that paper, from
+    seven published theorems, the six of Theorem 1.3 (b) and the Weyl law, with closed sets of metrics as in
+    Theorem 1.1.
+    Published theorems are hypotheses of the theorems that use them, not axioms.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: DistinctAreas
+  statements:
+  - source: "Theorem 1.1. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks."
+    lean: DistinctAreas.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract, main sentence on areas. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks."
+    lean: DistinctAreas.abstract_main_sentence
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (a)."
+    lean: DistinctAreas.corollary_1_2_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (b)."
+    lean: DistinctAreas.corollary_1_2_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (c)."
+    lean: DistinctAreas.corollary_1_2_c
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (d)."
+    lean: DistinctAreas.corollary_1_2_d
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (e). Hypotheses: AllardCompactness, StationaryNetworks."
+    lean: DistinctAreas.corollary_1_2_e
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (a) in codimension one. Hypotheses: WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics."
+    lean: DistinctAreas.theorem_1_3_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (b) in codimension one. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks, WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics, CompactnessBoundedIndex."
+    lean: DistinctAreas.theorem_1_3_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 in codimension one. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks, WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics, CompactnessBoundedIndex, WeylLaw."
+    lean: DistinctAreas.theorem_1_4
+    module: RegistryChallenge
+    status: proved
