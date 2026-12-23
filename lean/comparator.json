@@ -1,0 +1,23 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "DistinctAreas.theorem_1_1",
+    "DistinctAreas.abstract_main_sentence",
+    "DistinctAreas.corollary_1_2_a",
+    "DistinctAreas.corollary_1_2_b",
+    "DistinctAreas.corollary_1_2_c",
+    "DistinctAreas.corollary_1_2_d",
+    "DistinctAreas.corollary_1_2_e",
+    "DistinctAreas.theorem_1_3_a",
+    "DistinctAreas.theorem_1_3_b",
+    "DistinctAreas.theorem_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
