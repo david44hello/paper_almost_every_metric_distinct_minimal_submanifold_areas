@@ -17,11 +17,16 @@ We apply the theorem to the min-max widths, a nonlinear analogue of the eigenval
 
 - `paper/almost_every_metric_distinct_minimal_submanifold_areas_v1.pdf` — compiled preprint (12 pages)
 - `paper/almost_every_metric_distinct_minimal_submanifold_areas_v1.tex` — standalone LaTeX source
+- `lean/` — Lean 4 formalization
 - `timestamps/` — RFC 3161 and OpenTimestamps cryptographic proofs
+
+## Lean 4 Formalization
+
+See [`lean/README.md`](lean/README.md) for the Lean 4 formalization, scope, and verification instructions. The numbering in the Lean documentation also matches version 1. References there to version 2 of the paper concern the draft.
 
 ## Rights
 
-All rights reserved.
+Dual-scope repository license (see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE)): manuscript files in `paper/` are Copyright (C) Dave Goel 2026–now, all rights reserved; Lean 4 formalization files in `lean/` and repository documentation are licensed under the Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

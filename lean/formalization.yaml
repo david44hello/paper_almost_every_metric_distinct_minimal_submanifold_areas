@@ -1,0 +1,168 @@
+version: v0.4
+project:
+  name: >-
+    For almost every metric, different minimal submanifolds have different areas (from cited theorems)
+  description: >-
+    Full Lean 4 formalization of all main theorems and abstract claims of the paper, comprising ten compared
+    theorems in RegistryChallenge and five additional full-dimensional theorems in DistinctAreas/Paper/Theorems.lean.
+    For a residual set of metrics on a closed connected Riemannian manifold of dimension n at least 2 whose
+    complement is shy, every linear relation with rational coefficients between the masses of nonzero stationary
+    integral 1-varifolds and of closed minimal immersions of dimensions 2 to n-1 is a relation between the
+    varifolds (Theorem 1.1, and likewise in each conformal class). Consequently, for almost every metric the
+    areas of the connected closed embedded minimal submanifolds of all dimensions 1 to n-1 are linearly
+    independent over the rational numbers (abstract claim on areas, Corollary 1.2 (a) to (d)), and geodesic
+    nets of length at most I together with 0 form a compact set homeomorphic to a compact null subset of R
+    (Corollary 1.2 (e)). For min-max widths, RegistryChallenge compares standalone codimension-one versions
+    (2 <= n <= 7) of Theorems 1.3 (a), 1.3 (b) and 1.4. In the library outside comparator.json,
+    DistinctAreas/Paper/Theorems.lean further proves Theorems 1.3 (a), (b), (c), Theorem 1.4, and the abstract
+    widths sentence in the full dimensional range of the paper (curves m = 1 in all dimensions n >= 2, and
+    hypersurfaces m = n - 1 in dimensions 3 <= n <= 7) for a fixed width cohomology generator lam satisfying
+    IsWidthGenerator (and WeylLawGeneral where used). All cited external results (published theorems and
+    preprints) and two cited compactness and almost-minimizing lemmas of the companion equidistribution paper
+    (Lemma_2_1_C_Stmt, Lemma_2_1_E_Stmt) are explicit typed hypotheses, never axioms.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DG, math.AP]
+  msc2020: [53C42, 53A10, 49Q05, 58E12, 58K05]
+sources:
+- title: "For almost every metric, different minimal submanifolds have different areas"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25533821
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25533821
+  relationship: formalizes
+  note: >-
+    The DOI identifies version 1. The theorem numbers also match version 2.
+    The formalization proves all main theorems and abstract claims: Theorem 1.1, both
+    abstract main sentences (on areas and on widths), Corollary 1.2 (a) to (e), Theorem 1.3 (a) to (c), and
+    Theorem 1.4 in the full dimensional range (curves m = 1 for n >= 2, hypersurfaces m = n - 1 for 3 <= n <= 7).
+    Ten theorems are compared via RegistryChallenge and comparator.json; the five full-dimensional general
+    mod-2 width theorems are kernel-verified in DistinctAreas/Paper/Theorems.lean outside comparator.json.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    For almost every metric, different minimal submanifolds have different areas (from cited theorems)
+  abstract: >-
+    Machine-checked proofs of all main theorems of the paper given the cited results as explicit hypotheses,
+    with no custom axioms, where cited external results (published theorems and preprints) and two cited
+    lemmas of the companion equidistribution paper are supplied as explicit typed hypotheses. For a residual set of metrics with shy complement on a closed connected manifold of dimension
+    n at least 2 (and likewise in every conformal class), rational linear relations between masses of stationary
+    integral 1-varifolds and closed minimal immersions of dimensions 2 to n-1 are relations between the
+    varifolds. In particular, areas of connected closed embedded minimal submanifolds and lengths of primitive
+    closed geodesics are rationally independent, smooth families of minimal immersions have constant varifold,
+    and geodesic nets up to length I form a compact set homeomorphic to a compact null set of R. For min-max
+    widths of mod-2 cycles, the library proves standalone codimension-one versions of Theorems 1.3 (a), (b)
+    and 1.4 (compared via RegistryChallenge) as well as full-dimensional versions of Theorems 1.3 (a), (b),
+    (c), Theorem 1.4, and the abstract widths sentence for curves (m = 1, n >= 2) and hypersurfaces
+    (m = n - 1, 3 <= n <= 7) in DistinctAreas/Paper/Theorems.lean: for almost every metric the widths are
+    strictly increasing, uniquely realized, differentiable along smooth paths, and equidistributed on average
+    along a sequence of indices.
+status:
+  completeness: complete
+  scope: >-
+    All main theorems and abstract claims of the paper are proved in DistinctAreas/Paper/Theorems.lean (15
+    theorems total, zero sorry, standard axioms only). Ten theorems are compared in RegistryChallenge.lean via
+    comparator.json: Theorem 1.1, the abstract claim on areas, Corollary 1.2 (a) to (e), and standalone
+    codimension-one versions (2 <= n <= 7) of Theorems 1.3 (a), (b) and 1.4. Five full-dimensional theorems
+    (theorem_1_3_a_general, theorem_1_3_b_general, theorem_1_3_c_general, theorem_1_4_general,
+    abstract_widths_sentence) are verified in the library outside comparator.json for a fixed width generator
+    lam satisfying IsWidthGenerator (and WeylLawGeneral where used). All cited external results (published
+    theorems and preprints: LaplaceSolvability, SchauderEstimate, StationaryNetworks, AllardCompactness,
+    WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics, CompactnessBoundedIndex, WeylLaw,
+    VarifoldConstancy, Mod2CycleConstancy, SweepoutDomainRestriction, DiscreteInterpolation, AlmgrenExtension,
+    FlatHomotopyThreshold, PittsVarifoldConvergence, PittsTightening, FedererCycleCompactness, WeylLawGeneral)
+    and two cited lemmas of the companion equidistribution paper (Lemma_2_1_C_Stmt, Lemma_2_1_E_Stmt) are
+    explicit typed hypotheses;
+    the envelope theorem (Theorem 1.6) and localized deformation (Proposition 4.2) of the companion paper are
+    proved inside the library. Not formalized are Lemma 2.2 on compactness (not needed for the Lean proof of
+    Theorem 1.1) and the expository remarks of Sections 1 and 6. CLAIM_MAP.tsv and WHAT_TO_READ.md give details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    Minimal immersions are immersions whose area is critical under all smooth variations, and closed geodesics
+    are smooth periodic curves of constant positive speed whose energy is critical. The proof of Theorem 1.1 in
+    Lean does not use Lemma 2.2 on compactness; closed sets come from the Fredholm property of the linearization.
+    RegistryChallenge.lean compares ten theorems (including codimension-one Theorems 1.3 (a), (b) and 1.4 proved
+    directly without the companion equidistribution paper). The five full-dimensional width theorems (covering
+    curves m = 1 for all n >= 2, hypersurfaces m = n - 1 for 3 <= n <= 7, and strict monotonicity Theorem 1.3 (c))
+    stand in DistinctAreas/Paper/Theorems.lean outside comparator.json and are parameterized by a fixed width
+    cohomology generator lam satisfying IsWidthGenerator (and WeylLawGeneral where used), sharing the exact same
+    chosen class lam across generator and width hypotheses; identifying lam as the canonical ball-collapse class
+    is external to Lean. Inside the library, MinimalEquidistribution proves Theorem 1.6 (envelope theorem) and
+    Proposition 4.2 (localized deformation) of the companion equidistribution paper, while its Lemma 2.1 (C) and
+    (E) (Lemma_2_1_C_Stmt, Lemma_2_1_E_Stmt) and the published GMT/Almgren-Pitts theorems (including
+    VarifoldConstancy and Mod2CycleConstancy) are supplied as explicit typed hypotheses, never axioms.
+review:
+  status: machine-checked
+  notes: "Lean's kernel, nanoda and lake comparator checked the proofs."
+alignment:
+  namespace: DistinctAreas
+  statements:
+  - source: "Theorem 1.1. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks."
+    lean: DistinctAreas.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Abstract, main sentence on areas. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks."
+    lean: DistinctAreas.abstract_main_sentence
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (a)."
+    lean: DistinctAreas.corollary_1_2_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (b)."
+    lean: DistinctAreas.corollary_1_2_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (c)."
+    lean: DistinctAreas.corollary_1_2_c
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (d)."
+    lean: DistinctAreas.corollary_1_2_d
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (e). Hypotheses: AllardCompactness, StationaryNetworks."
+    lean: DistinctAreas.corollary_1_2_e
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (a) in codimension one. Hypotheses: WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics."
+    lean: DistinctAreas.theorem_1_3_a
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3 (b) in codimension one. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks, WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics, CompactnessBoundedIndex."
+    lean: DistinctAreas.theorem_1_3_b
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4 in codimension one. Hypotheses: LaplaceSolvability, SchauderEstimate, StationaryNetworks, WidthsRealizedByHypersurfaces, WidthsRealizedByGeodesics, CompactnessBoundedIndex, WeylLaw."
+    lean: DistinctAreas.theorem_1_4
+    module: RegistryChallenge
+    status: proved
