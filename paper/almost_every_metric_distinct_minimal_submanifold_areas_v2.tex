@@ -27,17 +27,20 @@
 \begin{center}\vspace{-2.0\baselineskip}\small \href{https://doi.org/10.5281/zenodo.25533821}{December 22, 2026, 16:00 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT}\end{center}\vspace{0.3\baselineskip}
 \footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT} and \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-22, 16:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25533821}{doi:10.5281/zenodo.25533821} (latest \href{https://doi.org/10.5281/zenodo.25533820}{25533820}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv1/}{mv1}
+\item \textbf{2026-12-22, 16:11 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25533821}{doi:10.5281/zenodo.25533821} (latest \href{https://doi.org/10.5281/zenodo.25533820}{25533820}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv1/}{mv1}
+\item \textbf{2026-12-26, 19:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25663529}{doi:10.5281/zenodo.25663529} \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv2/}{mv2}
 \end{itemize}}
+\footnotetext[2]{Lean 4 source: {\urlstyle{same}\tiny\url{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/lean}}}
+\setcounter{footnote}{2}
 
 \begin{abstract}
 Can two different minimal submanifolds of a Riemannian manifold have the same area? We prove that for almost every metric on a closed connected manifold the answer is no. More precisely, the areas of the connected closed embedded minimal submanifolds, of all positive dimensions and codimensions together, are linearly independent over the rational numbers. Also two different geodesic nets with integer multiplicities have different lengths. Here almost every is meant in the sense of prevalence, and the same is true for a residual set of metrics. The proof is short. It reduces the problem to finitely many parameters and applies Sard's theorem, and it does not use White's bumpy metrics theorem. For hypersurfaces and residual sets of metrics, results of this kind are due to Marques and Neves and to Mazurowski.
 
-We apply the theorem to the min-max widths, a nonlinear analogue of the eigenvalues of the Laplacian. Uhlenbeck proved that for generic metrics all eigenvalues are simple. We prove a counterpart for the widths of curves in all dimensions, and of hypersurfaces in dimensions three to seven. For almost every metric the widths are pairwise different, and each of them is realized by exactly one geodesic net, respectively minimal hypersurface, with multiplicities. The widths are differentiable along each smooth path through such a metric, and a sequence of these unique minimal objects becomes equidistributed on average.
+We apply the theorem to the min-max widths, a nonlinear analogue of the eigenvalues of the Laplacian. Uhlenbeck proved that for generic metrics all eigenvalues are simple. We prove a counterpart for the widths of curves in all dimensions, and of hypersurfaces in dimensions three to seven. For almost every metric the widths are pairwise different, and each of them is realized by exactly one geodesic net, respectively minimal hypersurface, with multiplicities. The widths are differentiable along each smooth path through such a metric, and a sequence of these unique minimal objects becomes equidistributed on average.\footnotemark[2]
 \end{abstract}
 
 \section{Introduction}
-Let $M$ be a closed connected smooth manifold of dimension $n\ge2$. Can two different minimal submanifolds of $M$ have the same area? For special metrics this is common. On a round sphere all great circles have the same length, and on a flat torus closed geodesics come in families of parallel curves. We show that it does not happen for almost every metric, and that there is no other linear relation with rational coefficients between areas.
+Let $M$ be a closed connected smooth manifold of dimension $n\ge2$. Can two different minimal submanifolds of $M$ have the same area? For special metrics this is common. On a round sphere all great circles have the same length, and on a flat torus closed geodesics come in families of parallel curves. We show that it does not happen for almost every metric, and that there is no other linear relation with rational coefficients between the areas of connected closed embedded minimal submanifolds.
 
 Let $E$ be the Fr\'echet space of smooth symmetric $2$-tensors on $M$ and $\Met\subset E$ the open cone of Riemannian metrics. A Borel set $S\subset E$ is \emph{shy} if there is a compactly supported Borel probability measure $\mu$ on $E$ with $\mu(S-g)=0$ for every $g\in E$ \cite{Chr,HSY}. In finite dimensions these are the Borel null sets. Countable unions of shy sets are shy, and shy sets have empty interior. A property holds for \emph{almost every metric} if the metrics where it fails are contained in a shy Borel set. A subset of $\Met$ is \emph{residual} if it contains a countable intersection of dense open sets. Neither notion implies the other. We use the same words for functions in $C^\infty(M)$.
 
@@ -233,6 +236,84 @@ Let $(g_t)$ be a smooth path over an open interval that contains $0$, with $g_0=
 
 \paragraph{Widths are pairwise different.} We use the notation of \cite[Sections 2 and 4]{DE}: $\mathcal Z$ is the space of mod $2$ integral $m$-cycles, $\mathbf M(T)$ is the mass and $|T|$ the varifold of a cycle $T$, $\mathcal F$ is the flat norm, $\mathbf F$ is Pitts' metric on varifolds, and $\lambda$ is the cohomology class of degree $n-m\ge1$ that defines sweepouts. It lives on the path component of zero in $\mathcal Z$, where all sweepouts take their values. The argument is that of Lusternik and Schnirelmann. For hypersurfaces see \cite[Theorem 6.1]{MN}.
 
+We record the two deformation inputs from \cite{DE}, for the fixed
+metric $g$. For an integer $b\ge1$ put
+\[
+ N_b=2(n-m)b+1,\qquad c_b=3^{N_b}.
+\]
+A $b$-admissible family consists of $c_b$ annuli
+\[
+ A(z;s_i,r_i)=\{x\in M:s_i<\dist_g(x,z)<r_i\},
+ \qquad 0<s_i<r_i,
+\]
+with a common center $z$ and $r_{i+1}\le s_i/5$ for $i<c_b$.
+
+Here almost minimizing has the following meaning
+\cite[Definition 4.1]{DE}. For an open set $O\subset M$ and
+$\eps,\delta>0$, let $\mathfrak A(O;\eps,\delta)$ consist
+of the cycles $T\in\mathcal Z$ such that every finite sequence
+$T=T_0,\ldots,T_q$ in $\mathcal Z$ satisfying
+\[
+ \operatorname{spt}(T_i-T)\subset O,\qquad
+ \mathbf M(T_i-T_{i-1})\le\delta,\qquad
+ \mathbf M(T_i)\le\mathbf M(T)+\delta
+\]
+satisfies $\mathbf M(T_q)\ge\mathbf M(T)-\eps$.
+The notation $\operatorname{spt}$ denotes support.
+A varifold $W$ is almost minimizing in $O$ if for every
+$\eps>0$ there are $\delta>0$ and
+$T\in\mathfrak A(O;\eps,\delta)$ with
+$\mathbf F(|T|,W)<\eps$.
+
+For the dimensions considered here, the class
+$\mathcal V_b(g)$ of \cite{DE} is defined as follows.
+If $m=1$, it is $\Sc_1(g)$.
+If $m=n-1\ge2$, it consists of the nonzero stationary integral
+$m$-varifolds with smooth embedded support that are stable in at
+least one annulus of every $b$-admissible family.
+Stability in an open set means nonnegativity of the second
+variation under smooth vector fields compactly supported there.
+In either case $\mathcal V_b(g)\subset\Sc_m(g)$.
+
+\medskip
+\noindent
+\textbf{Almost-minimizing criterion
+\cite[Lemma 2.1 (E)]{DE}.}
+If a nonzero stationary $m$-varifold $W$ is almost minimizing
+in at least one annulus of every $b$-admissible family, then
+$W\in\mathcal V_b(g)$.
+In particular, every nonzero stationary $W\notin\Sc_m(g)$
+has a $b$-admissible family in none of whose annuli it is
+almost minimizing.
+
+\medskip
+\noindent
+\textbf{Localized deformation
+\cite[Proposition 4.2]{DE}.}
+Fix $b\ge1$. Let $\mathcal K$ be a compact set of $m$-varifolds
+such that every $W\in\mathcal K$ has a $b$-admissible family
+in none of whose annuli it is almost minimizing.
+There are constants $r,\kappa>0$ such that, for every
+$\varrho>0$, every subcomplex $X$ of a cubical subdivision of
+$[0,1]^{N_b}$ and every mass-continuous map
+$\Phi:X\to\mathcal Z$, there is a mass-continuous map
+$\Psi:X\to\mathcal Z$, homotopic to $\Phi$ in the flat topology,
+such that
+\begin{align*}
+ \mathbf M(\Psi(x))
+ &\le \mathbf M(\Phi(x))+\varrho
+ &&(x\in X),\\
+ \mathbf M(\Psi(x))
+ &\le \mathbf M(\Phi(x))-\kappa
+ &&\bigl(\mathbf F(|\Phi(x)|,\mathcal K)\le r\bigr).
+\end{align*}
+Here
+$\mathbf F(W,\mathcal K)=\inf_{W'\in\mathcal K}\mathbf F(W,W')$.
+The constants $r,\kappa$ are independent of $\varrho$.
+If $\Phi$ takes values in the path component of zero, then so
+does $\Psi$, since the homotopy gives a path from $\Phi(x)$
+to $\Psi(x)$ for every $x$.
+
 \begin{proof}[Proof of Theorem~\ref{widths} (c)]
 Let $g\in\U$. Clearly $\omega_p(g)\le\omega_{p+1}(g)$. Suppose that these two numbers are equal, and call them $\omega$. By part (a) $V=V_p(g)$ is the only element of $\Sc_m(g)$ with mass $\omega$. Let $N=2(n-m)(p+1)+1$.
 
@@ -240,7 +321,7 @@ Let $g\in\U$. Clearly $\omega_p(g)\le\omega_{p+1}(g)$. Suppose that these two nu
 
 We fix $\eps$ so small that the $\eps$-neighborhoods of the elements of $\mathcal C$ are disjoint, and that two flat-continuous maps on a subcomplex of a cubical subdivision of $[0,1]^N$ are homotopic if their flat distance is less than $\eps$ \cite[(T3)]{DE}. Let $\delta$ be the corresponding number. If $\Phi$ is a flat-continuous map on such a subcomplex $Y$ and $\mathbf F(|\Phi(x)|,V)\le\delta$ for all $x\in Y$, then $\Phi$ is homotopic to a constant map on each component of $Y$, and $\Phi^*\lambda=0$.
 
-\emph{Step 2: sweepouts away from $V$.} For $j\in\N$ there is a mass-continuous $(p+1)$-sweepout $\Phi_j$ on a subcomplex $X_j$ of a cubical subdivision of $[0,1]^N$ with $\mathbf M(\Phi_j)\le\omega+1/j$, see \cite[Lemma 2.25]{Staffa} and \cite[(D)]{DE}. Let $\hat h$ and $h$ be the tightening maps in \cite[(T4)]{DE}. By \cite[(T1)]{DE} there is a mass-continuous map $\Phi_j'$, homotopic to $\hat h\circ\Phi_j$, such that $\mathbf M(\Phi_j')\le\omega+2/j$ and $\mathbf F(|\Phi_j'(x)|,h(|\Phi_j(x)|))\le1/j$ for all $x$. We subdivide $X_j$ until $\mathbf F(|\Phi_j'|,V)$ varies by at most $\delta/2$ on each cell. Let $Y_j$ be the union of the closed cells that contain a point $x$ with $\mathbf F(|\Phi_j'(x)|,V)\le\delta/2$, and let $Z_j$ be the union of all other closed cells. By Step 1 the class $\Phi_j'^*\lambda$ vanishes on $Y_j$. If its $p$-th power vanished on $Z_j$, then its $(p+1)$-st power would vanish on $Y_j\cup Z_j=X_j$, which is false. So the restriction of $\Phi_j'$ to $Z_j$ is a $p$-sweepout, and $\mathbf F(|\Phi_j'(x)|,V)>\delta/2$ for all $x\in Z_j$.
+\emph{Step 2: sweepouts away from $V$.} For $j\in\N$ there is a mass-continuous $(p+1)$-sweepout $\Phi_j$ on a subcomplex $X_j$ of a cubical subdivision of $[0,1]^N$ with $\mathbf M(\Phi_j)\le\omega+1/j$, see \cite[(D)]{DE}. Let $\hat h$ and $h$ be the tightening maps in \cite[(T4)]{DE}. By \cite[(T1)]{DE} there is a mass-continuous map $\Phi_j'$, homotopic to $\hat h\circ\Phi_j$, such that $\mathbf M(\Phi_j')\le\omega+2/j$ and $\mathbf F(|\Phi_j'(x)|,h(|\Phi_j(x)|))\le1/j$ for all $x$. We subdivide $X_j$ until $\mathbf F(|\Phi_j'|,V)$ varies by at most $\delta/2$ on each cell. Let $Y_j$ be the union of the closed cells that contain a point $x$ with $\mathbf F(|\Phi_j'(x)|,V)\le\delta/2$, and let $Z_j$ be the union of all other closed cells. By Step 1 the class $\Phi_j'^*\lambda$ vanishes on $Y_j$. If its $p$-th power vanished on $Z_j$, then its $(p+1)$-st power would vanish on $Y_j\cup Z_j=X_j$, which is false. So the restriction of $\Phi_j'$ to $Z_j$ is a $p$-sweepout, and $\mathbf F(|\Phi_j'(x)|,V)>\delta/2$ for all $x\in Z_j$.
 
 \emph{Step 3: deformation.} Let $\mathcal K$ be the compact set of all stationary varifolds $V'$ of mass $\omega$ with $\mathbf F(V',V)\ge\delta/2$. By part (a) no element of $\mathcal K$ belongs to $\Sc_m(g)$, and $\Sc_m(g)$ contains the class $\mathcal V_{p+1}(g)$ of \cite[Section 2]{DE}. So by \cite[Lemma 2.1 (E)]{DE}, applied with $p+1$, each $V'\in\mathcal K$ has an admissible family of $3^N$ annuli in none of which it is almost minimizing. Hence \cite[Proposition 4.2]{DE}, with $p+1$ in place of $p$, applies to $\mathcal K$. Let $r,\kappa>0$ be its constants.
 
@@ -251,13 +332,42 @@ Apply \cite[Proposition 4.2]{DE} to the restriction of $\Phi_j'$ to $Z_j$ with $
 
 \section{Equidistribution}
 \begin{proof}[Proof of Theorem~\ref{equi}]
-We use the proof of \cite[Theorem 1.1]{DE}. It is based on the Weyl law for the widths, which for $m=n-1$ is due to Liokumovich, Marques and Neves \cite{LMN} and for $m=1$ to Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}. In \cite[Section 5]{DE} there is a function $d(g,\lambda)\ge0$, continuous in the metric $g$ and in the probability measure $\lambda$ on $G_m$, that vanishes if and only if
+We use the proof of \cite[Theorem 1.1]{DE}. It is based on the Weyl law for the widths, which for $m=n-1$ is due to Liokumovich, Marques and Neves \cite{LMN} and for $m=1$ to Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}. Allowing sweepouts in all mod $2$ cycles rather than only those in
+the path component of zero can give smaller individual widths.
+However, subtracting on each connected component of the parameter
+space a fixed cycle in the same homology class changes the widths
+by at most a constant and leaves the Weyl law unchanged. In \cite[Section 5]{DE} there is a function $d(g,\lambda)\ge0$, continuous in the metric $g$ and in the probability measure $\lambda$ on $G_m$, that vanishes if and only if
 \[
  \int\tr_Sk\,d\lambda=\frac mn\frac1{\vol_g(M)}\int_M\tr_gk\,d\vol_g\qquad\text{for all continuous }k .
 \]
 Let $\mathcal G$ be the set of metrics $g$ such that for all $i,j\in\N$ there is a finite convex combination $\lambda$ of measures $V/\omega_p(g)$ with $p\ge j$, $V\in\Sc_m(g)$ and $\mass V=\omega_p(g)$, such that $d(g,\lambda)<1/i$. The proof in \cite{DE} shows that the complement of $\mathcal G$ in $\Met$ is contained in a shy Borel set. For $m=n-1$ note that the varifolds used in \cite{DE} belong to $\Sc_m(g)$, since $n\le7$.
 
-Let $\U'=\U\cap\mathcal G$. For $g\in\U$ the only choice is $V=V_p(g)$. So for $g\in\U'$ there are $p_i\to\infty$ as in Theorem~\ref{equi} by \cite[Lemma 5.1]{DE}. It remains to show that $\U'$ is residual. By Section 3 the set $\U$ is a countable intersection of open sets. By \eqref{T} and uniqueness the maps $g\mapsto V_p(g)$ are continuous on $\U$. So for fixed $i$, $j$ the metrics $g\in\U$ for which some finite convex combination $\lambda$ of the measures $V_p(g)/\omega_p(g)$, $p\ge j$, satisfies $d(g,\lambda)<1/i$ form a relatively open subset of $\U$. Hence $\U'$ is a countable intersection of open subsets of $\Met$. Its complement is contained in a shy set, so $\U'$ is dense, and therefore residual.
+We use the following specialization of \cite[Lemma 5.1]{DE}.
+Fix $g\in\U$. Suppose that, for every $j\in\N$ and every
+$\eta>0$, there are an integer $L\ge1$, integers
+$p_1,\ldots,p_L\ge j$ and real numbers
+$\theta_1,\ldots,\theta_L\ge0$ with $\sum_{a=1}^L\theta_a=1$
+such that
+\[
+ d\left(g,\sum_{a=1}^L
+       \theta_a\frac{V_{p_a}(g)}{\omega_{p_a}(g)}\right)<\eta .
+\]
+Then there are integers $p_i\to\infty$, with repetitions
+allowed, such that
+\[
+ \lim_{q\to\infty}
+ \frac{\sum_{i=1}^q\int\tr_Sk\,dV_{p_i}(g)}
+      {\sum_{i=1}^q\omega_{p_i}(g)}
+ =
+ \frac mn\,\frac1{\vol_g(M)}
+ \int_M\tr_gk\,d\vol_g
+\]
+for every continuous symmetric $2$-tensor $k$.
+Indeed, the nonempty set denoted by $\Sc_p(g)$ in \cite{DE}
+consists here of the single varifold $V_p(g)$, by its
+containment in our $\Sc_m(g)$ and uniqueness.
+
+Let $\U'=\U\cap\mathcal G$. For $g\in\U$ the only choice is $V=V_p(g)$. So for $g\in\U'$ there are $p_i\to\infty$ as in Theorem~\ref{equi} by \cite[Lemma 5.1]{DE}. It remains to show that $\U'$ is residual. By Section 3 the set $\U$ is a countable intersection of open sets. By \eqref{T} and uniqueness the maps $g\mapsto V_p(g)$ are continuous on $\U$. So for fixed $i$, $j$ the metrics $g\in\U$ for which some finite convex combination $\lambda$ of the measures $V_p(g)/\omega_p(g)$, $p\ge j$, satisfies $d(g,\lambda)<1/i$ form a relatively open subset of $\U$. Hence $\U'$ is a countable intersection of open subsets of $\Met$. Its complement is an $F_\sigma$ set, hence Borel, and it is contained in a shy Borel set. So it is shy itself, because the same measure $\mu$ gives every translate of it measure zero. Hence $\U'$ is dense, and therefore residual.
 \end{proof}
 
 \section{Remarks}
