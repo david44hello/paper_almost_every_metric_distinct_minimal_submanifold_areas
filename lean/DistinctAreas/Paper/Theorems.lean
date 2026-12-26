@@ -8,13 +8,15 @@ public import DistinctAreas.Main.TheoremMain
 public import DistinctAreas.Main.Geodesics
 public import DistinctAreas.Main.NetSpace
 public import DistinctAreas.Equidistribution.Main
+public import DistinctAreas.General.WidthsGeneral
 
 /-!
 # The theorems of the paper
 
-Theorem 1.1, the main sentence of the abstract and Corollary 1.2 (a) to (e), under their numbers in
-the paper. Theorems that are used from the literature are hypotheses, and every statement here names
-the ones that it needs.
+Theorem 1.1, the main sentences of the abstract, Corollary 1.2 (a) to (e), Theorem 1.3 (a) to (c)
+and Theorem 1.4, under their numbers in the paper. Theorems that are used from the literature (and
+the two cited compactness/almost-minimizing lemmas of the companion equidistribution paper) are
+explicit typed hypotheses, and every statement here names the ones that it needs.
 -/
 
 @[expose] public section
@@ -124,5 +126,126 @@ theorem theorem_1_4 (hL : LaplaceSolvability) (hE : SchauderEstimate) (hN : Stat
     (hR : WidthsRealizedByHypersurfaces) (hG : WidthsRealizedByGeodesics)
     (hC : CompactnessBoundedIndex) (hW : WeylLaw) : TheoremEquidistribution :=
   theoremEquidistribution hL hE hN hR hG hC hW
+
+open MinimalEquidistribution
+
+/-- **Theorem 1.3 (a) in full dimensional range.** Let `M` be a closed connected manifold of
+dimension `n ≥ 2`, with `m = 1` or `3 ≤ n ≤ 7` and `m = n - 1` (`ValidWidthDim n m`), let `lam`
+be a fixed width cohomology generator (`IsWidthGenerator n m M lam`), let `g ∈ Met(M)` have
+property (1) (`HasIndependentMasses g`), and let `p ≥ 1`. Then there is a unique element
+`V ∈ S_m(g)` with mass `ω_p^m(g)`. Uses `VarifoldConstancy` (Allard/Simon), the six Almgren–Pitts
+min-max tools (`SweepoutDomainRestriction`, `DiscreteInterpolation`, `AlmgrenExtension`,
+`FlatHomotopyThreshold`, `PittsVarifoldConvergence`, `PittsTightening`), and `Lemma_2_1_C_Stmt`,
+`Lemma_2_1_E_Stmt` (citing Lemma 2.1 (C),(E) of the companion equidistribution paper) to derive the
+envelope theorem (`MinimalEquidistribution.theorem_1_6`) inside the library. -/
+theorem theorem_1_3_a_general
+    (hVC : VarifoldConstancy)
+    {n m : ℕ} {M : ClosedManifold n} (hdim : ValidWidthDim n m) (hM : ConnectedSpace M)
+    {lam : Cocycle (ZeroCycleComp m M) (n - m)} (hgen : IsWidthGenerator n m M lam)
+    (hDom : SweepoutDomainRestriction n m M lam)
+    (hDisc : DiscreteInterpolation n m M) (hAlm : AlmgrenExtension n m M)
+    (hHom : FlatHomotopyThreshold n m M) (hPitts : PittsVarifoldConvergence n m M)
+    (hTight : PittsTightening n m M)
+    (hC : Lemma_2_1_C_Stmt (m := m) M) (hE : Lemma_2_1_E_Stmt (m := m) M)
+    {g : SymTensor n M} (hgM : g ∈ Met n M) (hg : HasIndependentMasses g)
+    {p : ℕ} (hp : 1 ≤ p) :
+    ∃! V : Measure (Plane n M), V ∈ stationaryClass g m ∧ V univ = mWidth m lam g hgM p :=
+  widthsUniquelyRealizedGeneral hVC hdim hM hgen
+    (theorem_1_6 lam hDom hDisc hAlm hHom hPitts hTight hC hE) hgM hg hp
+
+open scoped Classical in
+/-- **Theorem 1.3 (b) in full dimensional range.** Let `M` be a closed connected manifold with
+`ValidWidthDim n m`, `lam` a width generator (`IsWidthGenerator n m M lam`), `g ∈ Met(M)` with
+property (1), `p ≥ 1`, `(γ, γ')` a smooth path of symmetric `2`-tensors with `γ 0 = g`, and
+`V ∈ S_m(g)` with mass `ω_p^m(g)`. Then `t ↦ ω_p^m(γ t)` is differentiable at `t = 0` with
+derivative `D_{γ' 0}(V)`. Uses `VarifoldConstancy`, the six Almgren–Pitts min-max tools
+(`SweepoutDomainRestriction`, `DiscreteInterpolation`, `AlmgrenExtension`, `FlatHomotopyThreshold`,
+`PittsVarifoldConvergence`, `PittsTightening`), and `Lemma_2_1_C_Stmt`, `Lemma_2_1_E_Stmt`. -/
+theorem theorem_1_3_b_general
+    (hVC : VarifoldConstancy)
+    {n m : ℕ} {M : ClosedManifold n} (hdim : ValidWidthDim n m) (hM : ConnectedSpace M)
+    {lam : Cocycle (ZeroCycleComp m M) (n - m)} (hgen : IsWidthGenerator n m M lam)
+    (hDom : SweepoutDomainRestriction n m M lam)
+    (hDisc : DiscreteInterpolation n m M) (hAlm : AlmgrenExtension n m M)
+    (hHom : FlatHomotopyThreshold n m M) (hPitts : PittsVarifoldConvergence n m M)
+    (hTight : PittsTightening n m M)
+    (hC : Lemma_2_1_C_Stmt (m := m) M) (hE : Lemma_2_1_E_Stmt (m := m) M)
+    {g : SymTensor n M} (hgM : g ∈ Met n M) (hg : HasIndependentMasses g)
+    {p : ℕ} (hp : 1 ≤ p)
+    {γ γ' : ℝ → SymTensor n M} (hγ : HasPathDeriv γ γ') (h0 : γ 0 = g)
+    {V : Measure (Plane n M)} (hV : V ∈ stationaryClass g m) (hVm : V univ = mWidth m lam g hgM p) :
+    HasDerivAt (fun t => if h : γ t ∈ Met n M then (mWidth m lam (γ t) h p).toReal else 0)
+      (massDerivative g (γ' 0) V) 0 :=
+  widthsDifferentiableGeneral hVC hdim hM hgen hC
+    (theorem_1_6 lam hDom hDisc hAlm hHom hPitts hTight hC hE) hgM hg hp hγ h0 hV hVm
+
+/-- **Theorem 1.3 (c) in full dimensional range.** Let `M` be a closed connected manifold with
+`ValidWidthDim n m`, `lam` a width generator (`IsWidthGenerator n m M lam`), `g ∈ Met(M)` with
+property (1), and `p ≥ 1`. Then `ω_p^m(g) < ω_{p+1}^m(g)`. Uses `StationaryNetworks`,
+`VarifoldConstancy`, `Mod2CycleConstancy`, the seven Almgren–Pitts/Federer tools
+(`SweepoutDomainRestriction`, `DiscreteInterpolation`, `AlmgrenExtension`, `FlatHomotopyThreshold`,
+`PittsVarifoldConvergence`, `PittsTightening`, `FedererCycleCompactness`), and `Lemma_2_1_C_Stmt`,
+`Lemma_2_1_E_Stmt`. -/
+theorem theorem_1_3_c_general
+    (hN : StationaryNetworks) (hVC : VarifoldConstancy) (hMC : Mod2CycleConstancy)
+    {n m : ℕ} {M : ClosedManifold n} (hdim : ValidWidthDim n m) (hM : ConnectedSpace M)
+    {lam : Cocycle (ZeroCycleComp m M) (n - m)} (hgen : IsWidthGenerator n m M lam)
+    (hDom : SweepoutDomainRestriction n m M lam)
+    (hDisc : DiscreteInterpolation n m M) (hAlm : AlmgrenExtension n m M)
+    (hHom : FlatHomotopyThreshold n m M) (hPitts : PittsVarifoldConvergence n m M)
+    (hTight : PittsTightening n m M) (hFed : FedererCycleCompactness n m M)
+    (hC : Lemma_2_1_C_Stmt (m := m) M) (hE : Lemma_2_1_E_Stmt (m := m) M)
+    {g : SymTensor n M} (hgM : g ∈ Met n M) (hg : HasIndependentMasses g)
+    {p : ℕ} (hp : 1 ≤ p) :
+    mWidth m lam g hgM p < mWidth m lam g hgM (p + 1) :=
+  widthsStrictMonoGeneral hN hVC hMC hdim hM hgen hDom hDisc hAlm hHom hPitts hTight hFed
+    hC hE hgM hg hp
+
+/-- **Theorem 1.4 in full dimensional range.** Let `M` be a closed connected manifold with
+`ValidWidthDim n m` and `lam` a fixed width generator (`IsWidthGenerator n m M lam`). There is a
+residual set `U' ⊆ U` with shy complement in `Met(M)` such that for each `g ∈ U'` there are
+integers `P i → ∞` for which the unique varifolds in `S_m(g)` realizing `ω_{P i}^m(g)` are
+equidistributed on average. Uses `LaplaceSolvability`, `SchauderEstimate`, `StationaryNetworks`,
+`VarifoldConstancy`, the six Almgren–Pitts min-max tools (`SweepoutDomainRestriction`,
+`DiscreteInterpolation`, `AlmgrenExtension`, `FlatHomotopyThreshold`, `PittsVarifoldConvergence`,
+`PittsTightening`), `Lemma_2_1_C_Stmt`, `Lemma_2_1_E_Stmt`, and `WeylLawGeneral`. -/
+theorem theorem_1_4_general
+    (hL : LaplaceSolvability) (hE_sch : SchauderEstimate) (hN : StationaryNetworks)
+    (hVC : VarifoldConstancy)
+    {n m : ℕ} {M : ClosedManifold n}
+    {lam : Cocycle (ZeroCycleComp m M) (n - m)}
+    (hDom : SweepoutDomainRestriction n m M lam)
+    (hDisc : DiscreteInterpolation n m M) (hAlm : AlmgrenExtension n m M)
+    (hHom : FlatHomotopyThreshold n m M) (hPitts : PittsVarifoldConvergence n m M)
+    (hTight : PittsTightening n m M)
+    (hC : Lemma_2_1_C_Stmt (m := m) M) (hE : Lemma_2_1_E_Stmt (m := m) M)
+    (hW : WeylLawGeneral n m M lam) :
+    TheoremEquidistributionGeneral n m M lam :=
+  theoremEquidistributionGeneral hL hE_sch hN hVC hC
+    (theorem_1_6 lam hDom hDisc hAlm hHom hPitts hTight hC hE) hW
+
+/-- **The abstract widths sentence in full dimensional range.** Combines Theorems 1.3 (a)–(c) and
+Theorem 1.4 on a single residual set `U' ⊆ U` with shy complement in `Met(M)` for every closed
+connected manifold with `ValidWidthDim n m` and fixed width generator `lam`: the widths are
+pairwise different (`p < q → ω_p^m(g) < ω_q^m(g)`), each is uniquely realized in `S_m(g)` and
+differentiable along every smooth path through `g`, and a sequence of these unique minimal objects
+becomes equidistributed on average. Uses `LaplaceSolvability`, `SchauderEstimate`,
+`StationaryNetworks`, `VarifoldConstancy`, `Mod2CycleConstancy`, the seven Almgren–Pitts/Federer
+tools (`SweepoutDomainRestriction`, `DiscreteInterpolation`, `AlmgrenExtension`,
+`FlatHomotopyThreshold`, `PittsVarifoldConvergence`, `PittsTightening`, `FedererCycleCompactness`),
+`Lemma_2_1_C_Stmt`, `Lemma_2_1_E_Stmt`, and `WeylLawGeneral`. -/
+theorem abstract_widths_sentence
+    (hL : LaplaceSolvability) (hE_sch : SchauderEstimate) (hN : StationaryNetworks)
+    (hVC : VarifoldConstancy) (hMC : Mod2CycleConstancy)
+    {n m : ℕ} {M : ClosedManifold n}
+    {lam : Cocycle (ZeroCycleComp m M) (n - m)}
+    (hDom : SweepoutDomainRestriction n m M lam)
+    (hDisc : DiscreteInterpolation n m M) (hAlm : AlmgrenExtension n m M)
+    (hHom : FlatHomotopyThreshold n m M) (hPitts : PittsVarifoldConvergence n m M)
+    (hTight : PittsTightening n m M) (hFed : FedererCycleCompactness n m M)
+    (hC : Lemma_2_1_C_Stmt (m := m) M) (hE : Lemma_2_1_E_Stmt (m := m) M)
+    (hW : WeylLawGeneral n m M lam) :
+    AbstractWidthsClaim n m M lam :=
+  abstractWidthsClaim hL hE_sch hN hVC hMC hDom hDisc hAlm hHom hPitts hTight hFed hC hE hW
 
 end DistinctAreas

@@ -21,3 +21,6 @@ name = "RegistryChallenge"
 
 [[lean_lib]]
 name = "RegistrySolution"
+
+[[lean_lib]]
+name = "MinimalEquidistribution"

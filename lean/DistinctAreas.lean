@@ -35,6 +35,13 @@ public import DistinctAreas.Equidistribution.Residual
 public import DistinctAreas.Equidistribution.Sequence
 public import DistinctAreas.Equidistribution.Volume
 public import DistinctAreas.Examples.Fold
+public import DistinctAreas.General.CubicalRetraction
+public import DistinctAreas.General.CupProductCover
+public import DistinctAreas.General.CurveCycles
+public import DistinctAreas.General.Inputs
+public import DistinctAreas.General.RegularityBridge
+public import DistinctAreas.General.Statements
+public import DistinctAreas.General.WidthsGeneral
 public import DistinctAreas.Geometry.Ambient
 public import DistinctAreas.Geometry.AmbientCurve
 public import DistinctAreas.Geometry.AmbientPos
@@ -150,3 +157,4 @@ public import DistinctAreas.Width.GeodesicLimits
 public import DistinctAreas.Width.Limits
 public import DistinctAreas.Width.SolutionLimits
 public import DistinctAreas.Width.Sums
+public import MinimalEquidistribution.Proofs.ConsistencyWitness

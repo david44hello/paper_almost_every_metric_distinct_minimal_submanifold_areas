@@ -23,6 +23,16 @@ public import DistinctAreas
 #print axioms DistinctAreas.theorem_1_3_b
 #check @DistinctAreas.theorem_1_4
 #print axioms DistinctAreas.theorem_1_4
+#check @DistinctAreas.theorem_1_3_a_general
+#print axioms DistinctAreas.theorem_1_3_a_general
+#check @DistinctAreas.theorem_1_3_b_general
+#print axioms DistinctAreas.theorem_1_3_b_general
+#check @DistinctAreas.theorem_1_3_c_general
+#print axioms DistinctAreas.theorem_1_3_c_general
+#check @DistinctAreas.theorem_1_4_general
+#print axioms DistinctAreas.theorem_1_4_general
+#check @DistinctAreas.abstract_widths_sentence
+#print axioms DistinctAreas.abstract_widths_sentence
 #check @DistinctAreas.varifold_relation_of_weights
 #print axioms DistinctAreas.varifold_relation_of_weights
 #check @DistinctAreas.exists_finite_reduction
