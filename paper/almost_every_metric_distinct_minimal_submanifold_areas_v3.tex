@@ -1,48 +1,110 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,reqno]{amsart}
+
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,enumitem,xcolor,eso-pic,xurl}
-\usepackage[margin=1.05in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx,tabularx,xurl}
+\usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+
 \hypersetup{
-  pdftitle={For Almost Every Metric, Different Minimal Submanifolds Have Different Areas},
+  pdftitle={Different Minimal Submanifolds Have Different Areas for Almost Every Metric},
   pdfauthor={Dave Goel}
 }
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+
 \setlength{\emergencystretch}{2em}
 \raggedbottom
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
-\DeclareMathOperator{\vol}{vol}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\dist}{dist}
-\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
-\newcommand{\Met}{\mathrm{Met}(M)}\newcommand{\IV}{\mathcal{IV}}\newcommand{\Sc}{\mathcal S}\newcommand{\Tc}{\mathcal T}
-\newcommand{\U}{\mathcal U}\newcommand{\eps}{\varepsilon}\newcommand{\mass}[1]{\|#1\|(M)}
-\title{For Almost Every Metric, Different Minimal Submanifolds\\ Have Different Areas}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Met}{\mathrm{Met}(M)}
+\newcommand{\IV}{\mathcal{IV}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\Tc}{\mathcal{T}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mass}[1]{\|#1\|(M)}
+
+\title[Different Minimal Submanifolds Have Different Areas]{Different Minimal Submanifolds Have Different Areas\\ for Almost Every Metric}
 \author{Dave Goel}
-\date{}
-\begin{document}\maketitle\thispagestyle{empty}
-\begin{center}\vspace{-2.0\baselineskip}\small \href{https://doi.org/10.5281/zenodo.25533821}{December 22, 2026, 16:00 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT}\end{center}\vspace{0.3\baselineskip}
-\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT} and \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/timestamps}{timestamp proofs}):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-22, 16:11 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25533821}{doi:10.5281/zenodo.25533821} (latest \href{https://doi.org/10.5281/zenodo.25533820}{25533820}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv1/}{mv1}
-\item \textbf{2026-12-26, 19:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25663529}{doi:10.5281/zenodo.25663529} \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv2/}{mv2}
-\end{itemize}}
-\footnotetext[2]{Lean 4 source: {\urlstyle{same}\tiny\url{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/lean}}}
-\setcounter{footnote}{2}
+\subjclass[2020]{Primary 53A10, 49Q05; Secondary 53C22, 58E12}
+\keywords{minimal submanifolds, geodesic nets, min-max widths, volume spectrum, prevalence, generic metrics}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25533821}{December 22, 2026, 16:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT}
+\end{center}
+\vspace{0.35\baselineskip}
 
 \begin{abstract}
-Can two different minimal submanifolds of a Riemannian manifold have the same area? We prove that for almost every metric on a closed connected manifold the answer is no. More precisely, the areas of the connected closed embedded minimal submanifolds, of all positive dimensions and codimensions together, are linearly independent over the rational numbers. Also two different geodesic nets with integer multiplicities have different lengths. Here almost every is meant in the sense of prevalence, and the same is true for a residual set of metrics. The proof is short. It reduces the problem to finitely many parameters and applies Sard's theorem, and it does not use White's bumpy metrics theorem. For hypersurfaces and residual sets of metrics, results of this kind are due to Marques and Neves and to Mazurowski.
-
-We apply the theorem to the min-max widths, a nonlinear analogue of the eigenvalues of the Laplacian. Uhlenbeck proved that for generic metrics all eigenvalues are simple. We prove a counterpart for the widths of curves in all dimensions, and of hypersurfaces in dimensions three to seven. For almost every metric the widths are pairwise different, and each of them is realized by exactly one geodesic net, respectively minimal hypersurface, with multiplicities. The widths are differentiable along each smooth path through such a metric, and a sequence of these unique minimal objects becomes equidistributed on average.\footnotemark[2]
+Can two different closed minimal submanifolds of a Riemannian manifold have the same area? For almost every metric on a closed connected smooth manifold of dimension $n\ge 2$---in the sense of prevalence, and for a residual set of metrics, including within every conformal class---we prove that the answer is no, as varifolds. The areas of all connected closed embedded minimal submanifolds of dimensions $1\le m\le n-1$ together are linearly independent over $\Q$, and distinct geodesic nets with integer multiplicities have different lengths. The proof of area separation uses finite-parameter charts and Sard's theorem without bumpy metrics. For mod $2$ min-max $p$-widths (in the zero-cycle component) of curves in all dimensions and hypersurfaces in dimensions three to seven, almost every metric has strictly increasing widths, differentiable at the metric along smooth paths, each realized by a unique geodesic net or smooth closed minimal hypersurface (with integer multiplicities), with an averaged equidistributed sequence (repetitions allowed).\footnotemark[2]
 \end{abstract}
 
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KNLSX.MFQGT}{mathpreprints.org/KNLSX.MFQGT} and \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-22, 16:11 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25533821}{doi:10.5281/zenodo.25533821} (latest \href{https://doi.org/10.5281/zenodo.25533820}{25533820}) \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv1/}{mv1}
+\item \textbf{2026-12-26, 19:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25663529}{doi:10.5281/zenodo.25663529} \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv2/}{mv2} \textperiodcentered{} \href{https://hexagonmath.org/2612.08778}{Hexagon 2612.08778}
+\item \textbf{2026-12-28, 13:10 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25713779}{doi:10.5281/zenodo.25713779} \textperiodcentered{} \href{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/KNLSX.MFQGT/mv3/}{mv3}
+\end{itemize}}
+\footnotetext[2]{\raggedright {\fontsize{5.8}{7.2}\selectfont\mbox{Lean~4 source: {\urlstyle{same}\url{https://github.com/david44hello/paper_almost_every_metric_distinct_minimal_submanifold_areas/tree/main/lean}}}}}
+\setcounter{footnote}{2}
+
 \section{Introduction}
-Let $M$ be a closed connected smooth manifold of dimension $n\ge2$. Can two different minimal submanifolds of $M$ have the same area? For special metrics this is common. On a round sphere all great circles have the same length, and on a flat torus closed geodesics come in families of parallel curves. We show that it does not happen for almost every metric, and that there is no other linear relation with rational coefficients between the areas of connected closed embedded minimal submanifolds.
+Let $M$ be a closed connected smooth manifold of dimension $n\ge2$. Can two different minimal submanifolds of $M$ have the same area? For special metrics this is common. On a round sphere all great circles have the same length, and on a flat torus closed geodesics come in families of parallel curves. We show that it does not happen for almost every metric, and that there is no other linear relation with rational coefficients between the areas of connected closed embedded minimal submanifolds. Figures~\ref{fig:areas} and~\ref{fig:widths} and Table~\ref{tab:comparison} summarize how these results extend earlier generic-metric theorems across dimensions and codimensions.
 
 Let $E$ be the Fr\'echet space of smooth symmetric $2$-tensors on $M$ and $\Met\subset E$ the open cone of Riemannian metrics. A Borel set $S\subset E$ is \emph{shy} if there is a compactly supported Borel probability measure $\mu$ on $E$ with $\mu(S-g)=0$ for every $g\in E$ \cite{Chr,HSY}. In finite dimensions these are the Borel null sets. Countable unions of shy sets are shy, and shy sets have empty interior. A property holds for \emph{almost every metric} if the metrics where it fails are contained in a shy Borel set. A subset of $\Met$ is \emph{residual} if it contains a countable intersection of dense open sets. Neither notion implies the other. We use the same words for functions in $C^\infty(M)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_area_independence.pdf}
+\caption{Area separation and rational independence across ambient dimension $n$ and submanifold dimension $m$ ($1\le m\le n-1$). Top: earlier published results for residual sets of metrics give a simple length spectrum for closed geodesics ($m=1$) \cite{Abr,Anosov,DJ} and rational independence for embedded hypersurfaces ($m=n-1$, $3\le n\le 7$) \cite{MNM,Maz} (with fixed-$m$ residual embedded independence expected from \cite{MNM,White2}); geodesic nets, general immersions, cross-dimension relations, conformal classes, and prevalence were open. Bottom: Theorem~\ref{main} rules out nontrivial $\Q$-linear mass relations across all $1\le m\le n-1$ together, yielding $\Q$-linear independence for connected closed embedded minimal submanifolds (Corollary~\ref{cors}(b)) and distinct masses for all geodesic nets and closed minimal immersions (Corollary~\ref{cors}(a)), for both prevalent and residual metrics and within every conformal class.}
+\label{fig:areas}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig2_minmax_widths.pdf}
+\caption{Simplicity, differentiability, and equidistribution for min-max $p$-widths $\omega_p^m(g)$. Top: strict separation $\omega_p^{n-1}<\omega_{p+1}^{n-1}$ followed from \cite{JZ} for residual metrics in $3\le n\le 5$ (for $3\le n\le 7$ residual hypersurfaces see \cite{MNM,MNS,Maz,Zhou}, and \cite{DE} for non-unique prevalent equidistribution). Bottom: Theorems~\ref{widths} and~\ref{equi} establish unique realization $V_p(g)\in\Sc_m(g)$, strict separation $\omega_p^m(g)<\omega_{p+1}^m(g)$, differentiability at $g$ along every smooth path, and averaged equidistribution of a sequence of the unique $V_{p_i}(g)$ for $m=1$ ($n\ge 2$) and $m=n-1$ ($3\le n\le 7$), for prevalent and residual metrics; singular cases are Conjecture~\ref{conj:singular}.}
+\label{fig:widths}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Comparison of generic-metric area separation and min-max width simplicity across dimensions and submanifold classes.}
+\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.22\textwidth} >{\centering\arraybackslash}p{0.11\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+Regime & Prior (residual only) & This paper (almost every \& residual) & Conformal classes & Simple widths, unique $V_p$, \& equidist. \\
+\midrule
+Closed geodesics ($m=1$) & Simple lengths \cite{Abr,Anosov,DJ} & $\Q$-independent (Cor.~\ref{cors}(c)) & Yes (Thm.~\ref{main}) & --- (1-widths use nets; $n=2$: \cite{CM}) \\
+Geodesic nets ($m=1$, $n\ge 2$) & Open & Distinct; no nontrivial $\Q$-rel.\ (Thm.~\ref{main}) & Yes (Thm.~\ref{main}) & Yes (Thms.~\ref{widths}--\ref{equi}) \\
+Hypersurfaces ($3\le n\le 7$) & $\Q$-indep.\ \cite{MNM,Maz}; $\omega_p<\omega_{p+1}$ ($n\le 5$) \cite{JZ} & $\Q$-independent (Thm.~\ref{main}) & Yes (Thm.~\ref{main}) & Yes (Thms.~\ref{widths}--\ref{equi}) \\
+$2\le m\le n-2$, or $m=n-1$ ($n\ge 8$) & Fixed $m$ via \cite{MNM,White2}; cross-dim.\ open & $\Q$-independent (Cor.~\ref{cors}(b)) & Yes (Thm.~\ref{main}) & Open (Conj.~\ref{conj:singular}) \\
+All $1\le m\le n-1$ jointly & Open & No nontrivial $\Q$-rel.\ (Thm.~\ref{main}) & Yes (Thm.~\ref{main}) & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 An $m$-varifold is a Radon measure on the bundle $G_m$ of unoriented $m$-planes tangent to $M$. For a varifold $V$ let $\|V\|$ be its weight, a measure on $M$, and $\mass V$ its mass. We consider the following sets of stationary integral varifolds of $(M,g)$.
 \begin{itemize}
@@ -73,8 +135,9 @@ Let $g\in\U$.
 \item[(e)] For every $I>0$ the geodesic nets of length at most $I$, together with $V=0$, form a compact set that is homeomorphic to a compact subset of $\R$ of measure zero.
 \end{enumerate}
 \end{corollary}
+Here compactness and homeomorphism in part~(e) are with respect to the varifold topology.
 
-\paragraph{Widths.} For $1\le m\le n-1$ and $p\ge1$ let $\omega^m_p(g)$ be the $p$-width of mod $2$ $m$-cycles in $(M,g)$, see \cite{Gromov,Guth,LMN}. As in \cite[Section 2]{DE} the sweepouts take their values in the path component of zero of the space of cycles. These numbers are min-max values of area, and by the work of Almgren and Pitts each of them is the mass of a stationary integral varifold. For a varifold $V$ and $k\in E$ put
+\medskip\noindent\textbf{Widths.} For $1\le m\le n-1$ and $p\ge1$ let $\omega^m_p(g)$ be the $p$-width of mod $2$ $m$-cycles in $(M,g)$, defined by minimizing the maximal $m$-dimensional area over $p$-parameter sweepouts of $M$, see \cite{Gromov,Guth,LMN}. As in \cite[Section 2]{DE} the sweepouts take their values in the path component of zero of the space of cycles. These numbers are min-max values of area, and by the work of Almgren and Pitts each of them is the mass of a stationary integral varifold. For a varifold $V$ and $k\in E$ put
 \[
  D_k(V)=\tfrac12\int\tr_Sk\,dV(x,S),
 \]
@@ -90,7 +153,7 @@ Let $m=1$, or let $m=n-1$ and $3\le n\le7$. Let $g\in\U$ and $p\ge1$.
 \end{theorem}
 For $m=1$ each width is the length of exactly one geodesic net with multiplicities. For hypersurfaces $V_p(g)$ is a sum of disjoint closed embedded minimal hypersurfaces with multiplicities. Every closed minimal hypersurface, immersed or embedded and with multiplicities counted, whose area is $\omega_p^{n-1}(g)$, has the varifold $V_p(g)$.
 
-The widths are a nonlinear analogue of the eigenvalues of the Laplacian \cite{Gromov}. Uhlenbeck \cite{Uhl} proved that for a residual set of metrics all eigenvalues of the Laplacian are simple. So they are pairwise different, and each of them has only one eigenfunction up to a factor. Parts (a) and (c) are a counterpart for widths. Neither of them holds for all metrics. On the round $S^2$ of curvature one we have $\omega_1^1=\omega_2^1=\omega_3^1=2\pi$ \cite{CM}, and every great circle realizes these widths.
+The widths are a nonlinear analogue of the eigenvalues of the Laplacian \cite{Gromov}. Uhlenbeck \cite{Uhl} proved that for a residual set of metrics all eigenvalues of the Laplacian are simple. So they are pairwise different, and each of them has only one eigenfunction up to a factor. Parts (a) and (c) are a counterpart for widths. Neither of them holds for all metrics. On the round $S^2$ of curvature one we have $\omega_1^1=\omega_2^1=\omega_3^1=2\pi$ \cite{CM}, and every great circle realizes these widths; see Figure~\ref{fig:splitting}. Part~(b) also addresses the non-differentiability of the Lipschitz map $g\mapsto\omega_p^m(g)$, a central technical obstacle in \cite{MNS}, directly at every $g\in\U$ along every smooth path.
 
 \begin{theorem}\label{equi}
 Let $m$, $n$ be as in Theorem~\ref{widths}. There is a residual set $\U'\subset\U$ with shy complement in $\Met$ such that for each $g\in\U'$ there are integers $p_i\to\infty$ with
@@ -99,15 +162,21 @@ Let $m$, $n$ be as in Theorem~\ref{widths}. There is a residual set $\U'\subset\
 \]
 for all continuous symmetric $2$-tensors $k$.
 \end{theorem}
-With $k=\varphi g$ this says that the measures $\|V_{p_i}(g)\|$ become equidistributed on average.
+With $k=\varphi g$ this says that the measures $\|V_{p_i}(g)\|$ become equidistributed on average (the sequence $(p_i)$ may repeat terms).
 
-\paragraph{Earlier results.} White's bumpy metrics theorem \cite{White,White2}, for geodesics due to Abraham and Anosov \cite{Abr,Anosov}, says that for a residual set of metrics no closed minimal immersion has a nontrivial Jacobi field. Staffa \cite{StaffaB} proved a version for embedded geodesic nets. For closed geodesics and a residual set of metrics it is known that the length spectrum is simple, see \cite{DJ} and the references there. For hypersurfaces and $3\le n\le7$ Marques and Neves \cite[Proposition 8.6]{MNM} approximate every bumpy metric by metrics for which the areas of the connected closed embedded minimal hypersurfaces of bounded area and index are linearly independent over $\Q$. Mazurowski \cite[Proposition 41]{Maz} deduces for a residual set of metrics that $2|\Sigma|$ is the only embedded minimal cycle of area $2\operatorname{area}(\Sigma)$, for each connected closed embedded minimal hypersurface $\Sigma$. Jiao and Zhu \cite[Theorem B]{JZ} show for a residual set of metrics that the area of a closed hypersurface of constant mean curvature that encloses half of the volume is not a rational combination of areas of closed embedded minimal hypersurfaces. For $3\le n\le5$ they deduce that a half-volume width lies strictly between $\omega^{n-1}_p$ and $\omega^{n-1}_{p+1}$ \cite[Theorem A]{JZ}. This implies part (c) of Theorem~\ref{widths} for hypersurfaces in these dimensions and a residual set of metrics. The perturbation in \cite{MNM} combined with \cite{White2} should give part (b) of Corollary~\ref{cors} for a fixed dimension $m$ and a residual set of metrics. We know of no earlier result of this kind for geodesic nets, or for almost every metric. Our proof is different. It does not show that minimal submanifolds are nondegenerate, and it does not need this.
+\medskip\noindent\textbf{Earlier results.} White's bumpy metrics theorem \cite{White,White2}, for geodesics due to Abraham and Anosov \cite{Abr,Anosov}, says that for a residual set of metrics no closed minimal immersion has a nontrivial normal Jacobi field. Staffa \cite{StaffaB} proved a version for connected embedded geodesic nets. For closed geodesics and a residual set of metrics it is known that the length spectrum is simple, see \cite{Abr,Anosov,DJ} and the references there.
 
-For residual sets of metrics and $3\le n\le7$ Marques, Neves and Song \cite{MNS} found an equidistributed sequence of connected closed embedded minimal hypersurfaces. Li and Staffa \cite{LS} did the same for geodesic nets and their weights if $n\le3$, and for all $n$ with the Weyl law of \cite{Staffa}. These results do not say that the sequence realizes widths. For almost every metric it is proved in \cite{DE} that varifolds realizing widths become equidistributed on average, in all dimensions and codimensions. We use this result for Theorem~\ref{equi}. Part (c) of Theorem~\ref{widths} uses the deformation theorem of \cite{DE}. Theorem~\ref{main} does not depend on \cite{DE}. For parts (a) and (b) of Theorem~\ref{widths} we refer to \cite{DE} only for a proof of the classical fact that the widths of curves are realized.
+For hypersurfaces and $3\le n\le7$, Marques and Neves \cite[Proposition 8.6]{MNM} approximate every bumpy metric by metrics for which the areas of the connected closed embedded minimal hypersurfaces of bounded area and index are linearly independent over $\Q$. Mazurowski \cite[Proposition 41]{Maz} deduces for a residual set of metrics in these dimensions that $2|\Sigma|$ is the only embedded minimal cycle of area $2\operatorname{area}(\Sigma)$, for each connected closed embedded minimal hypersurface $\Sigma$. Jiao and Zhu \cite[Theorem B]{JZ} show for a residual set of metrics ($n\ge 3$) that the area of a smooth embedded half-volume constant mean curvature boundary is not a rational combination of areas of closed embedded minimal hypersurfaces; for $3\le n\le5$ they deduce that a half-volume width lies strictly between $\omega^{n-1}_p$ and $\omega^{n-1}_{p+1}$ \cite[Theorem A]{JZ}, which implies part~(c) of Theorem~\ref{widths} for hypersurfaces in these dimensions and a residual set of metrics. The perturbation in \cite{MNM} combined with \cite{White2} should give part~(b) of Corollary~\ref{cors} for a fixed dimension $m$ and a residual set of metrics. We know of no earlier result of this kind for geodesic nets, or for almost every metric. Our proof is different: it does not show that minimal submanifolds are nondegenerate, and it does not need this.
 
-\paragraph{Idea of the proof.} Let $g_t$ be a path of metrics. Near a given one, the minimal submanifolds for $g_t$ are the critical points of a smooth function $L(t,x)$ of $t$ and finitely many parameters $x$, and the critical value is the area. Suppose two of them have the same area for the same $t$. Then $(x,y)$ is a critical point of $L_1(t,\cdot)-L_2(t,\cdot)$ with value zero. By Sard's theorem, for almost every $t$ this is only possible if the derivatives in $t$ agree as well. So for almost every metric, submanifolds with equal area have the same first variation of area in every direction $k$, and then they are equal.
+In the wake of Yau's conjecture on infinitely many minimal surfaces \cite{Yau}, proved generically via density \cite{IMN} and for all metrics in $3\le n\le 7$ by Song \cite{Song}, Marques, Neves and Song \cite{MNS} found for residual metrics ($3\le n\le 7$) an equidistributed sequence of connected closed embedded minimal hypersurfaces, and asked in \cite[Section 1]{MNS} whether the minimal hypersurfaces realizing the widths are the ones that become equidistributed. Liokumovich and Staffa \cite{LiokStaffa} proved generic density of geodesic nets, and Li and Staffa \cite{LS} proved equidistribution of weights for closed geodesics ($n=2$) and embedded geodesic nets ($n=3$), extending to all $n$ with the Weyl law of \cite{Staffa}; again, these results do not say that the sequence realizes widths. For almost every metric it is proved in \cite{DE} that varifolds realizing widths become equidistributed on average, in all dimensions and codimensions. We use \cite{DE} for Theorem~\ref{equi}, answering on average along a sequence of widths the question of \cite{MNS} for the unique varifolds $V_p(g)$, and we use the deformation theorem of \cite{DE} for part~(c) of Theorem~\ref{widths}. Theorem~\ref{main} does not depend on \cite{DE}. For parts~(a) and~(b) of Theorem~\ref{widths} we refer to \cite{DE} only for a proof of the classical fact that the widths of curves are realized.
+
+\medskip\noindent\textbf{Idea of the proof.} Let $g_t$ be a path of metrics. Near a given one, the minimal submanifolds for $g_t$ are the critical points of a smooth function $L(t,x)$ of $t$ and finitely many parameters $x$, and the critical value is the area. For geodesic nets ($m=1$), subdividing edges below the injectivity radius parametrizes each net by finitely many vertex coordinates; for closed minimal immersions ($m\ge 2$), Lyapunov--Schmidt reduction projects the minimal surface equation onto the finite-dimensional kernel $K$ of the Jacobi operator, so degenerate submanifolds cause no obstruction. Suppose two minimal submanifolds have the same area for the same $t$. Then $(x,y)$ is a critical point of $L_1(t,\cdot)-L_2(t,\cdot)$ with value zero. By Sard's theorem, for almost every $t$ this is only possible if the derivatives in $t$ agree as well. So for almost every metric, submanifolds with equal area have the same first variation of area in every direction $k$, and then they are equal. Differentiability of the Lipschitz widths $\omega_p^m(g_t)$ in Theorem~\ref{widths}(b) uses a version of Sard's theorem (Lemma~\ref{sardrough}) for one smooth and one merely differentiable function. For strict separation in Theorem~\ref{widths}(c), uniqueness of $V_p(g)$ lets us excise a neighborhood of $V_p(g)$ from a $(p+1)$-sweepout and deform the remaining $p$-sweepout strictly below $\omega_p^m(g)$. Finally, uniqueness makes $g\mapsto V_p(g)$ continuous on $\U$, which upgrades the prevalence equidistribution of \cite{DE} to the residual set $\U'$ of Theorem~\ref{equi}.
+
+\medskip\noindent\textbf{Organization.} Section~2 establishes the four tools used for Theorem~\ref{main}: first-variation determination, compactness along converging metrics, finite-parameter charts, and the smooth Sard lemma. Section~3 proves Theorem~\ref{main} and Corollary~\ref{cors}. Section~4 proves Theorem~\ref{widths}, Section~5 proves Theorem~\ref{equi}, and Section~6 discusses extensions, limitations, and open problems.
 
 \section{Preliminaries}
+We collect the four ingredients for Theorem~\ref{main}: recovering varifolds from conformal first variations (Lemma~\ref{determine}), compactness along converging metrics (Lemma~\ref{compact}), finite-parameter critical-value charts (Lemma~\ref{charts}), and the smooth Sard lemma (Lemma~\ref{sardsmooth}).
+
 We write $\partial_tg_t$ for the derivative of a path of metrics. If $f:\Sigma\to M$ is an immersion, then
 \begin{equation}\label{firstvar}
  \frac{d}{dt}\operatorname{area}_{g_t}(f)=D_{\partial_tg_t}(V_f),
@@ -195,7 +264,14 @@ In a conformal class we argue in the same way. Let $(\varphi_i)$ be dense in $C^
 \end{proof}
 
 \section{Widths}
-In this section $m=1$, or $m=n-1$ and $3\le n\le7$, and we write $\omega_p=\omega_p^m$. If $\delta\ge0$ and $g\le g'\le(1+\delta)^2g$, then $\omega_p(g)\le\omega_p(g')\le(1+\delta)^m\omega_p(g)$, because masses satisfy the same inequalities. So $\omega_p$ is continuous on $\Met$ and locally Lipschitz along smooth paths. We have $\omega_p(g)>0$.
+In this section $m=1$, or $m=n-1$ and $3\le n\le7$, and we write $\omega_p=\omega_p^m$ (see Figure~\ref{fig:splitting} for the contrast between the round $2$-sphere and a typical metric $g\in\U$). If $\delta\ge0$ and $g\le g'\le(1+\delta)^2g$, then $\omega_p(g)\le\omega_p(g')\le(1+\delta)^m\omega_p(g)$, because masses satisfy the same inequalities. So $\omega_p$ is continuous on $\Met$ and locally Lipschitz along smooth paths. We have $\omega_p(g)>0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig3_width_splitting.pdf}
+\caption{Degenerate plateaus versus simple widths for $m=1$. Top: on the round $2$-sphere $(S^2,g_0)$, Chodosh and Mantoulidis \cite{CM} proved $\omega_p^1(S^2,g_0)=2\pi\lfloor\sqrt{p}\rfloor$, creating plateaus realized by continuous families of great circles. Bottom: for a typical metric $g\in\U$ (Theorem~\ref{widths}), every plateau splits into strictly increasing widths $\omega_p^1(g)<\omega_{p+1}^1(g)$, each realized by a unique geodesic net $V_p(g)$ and differentiable at $g$ along smooth paths with derivative $D_k(V_p(g))$.}
+\label{fig:splitting}
+\end{figure}
 
 Let $\Tc_p(g)$ be the following set of varifolds $V\in\Sc_m(g)$ with $\mass V=\omega_p(g)$. For $m=1$ we take all of them. For $m=n-1$ we take those of the form $V=\sum_aq_a|\Sigma_a|$ with integers $q_a\ge1$ and disjoint connected closed embedded minimal hypersurfaces $\Sigma_a$ such that $\bigcup_a\Sigma_a$ has Morse index at most $p$. Then $\Tc_p(g)\ne\emptyset$, and
 \begin{equation}\label{T}
@@ -234,9 +310,11 @@ We show that \eqref{fast} implies $|Z_\infty|=0$. Lebesgue outer measure is cont
 Let $(g_t)$ be a smooth path over an open interval that contains $0$, with $g_0=g\in\U$, and let $\omega(t)=\omega_p(g_t)$. By Lemma~\ref{charts} and Lemma~\ref{sardrough}, for almost every $t$ the function $\omega$ is differentiable at $t$ and $\omega'(t)=D_{\partial_tg_t}(V)$ for all $V\in\Sc_m(g_t)$ with $\mass V=\omega(t)$. Choose $V_t\in\Tc_p(g_t)$. By \eqref{T} and part (a) $V_t\to V_p(g)$ as $t\to0$. So $\omega'(t)\to D_k(V_p(g))$ as $t\to0$ outside a null set. Since $\omega$ is Lipschitz near $0$, it is the integral of its derivative, and the claim follows.
 \end{proof}
 
-\paragraph{Widths are pairwise different.} We use the notation of \cite[Sections 2 and 4]{DE}: $\mathcal Z$ is the space of mod $2$ integral $m$-cycles, $\mathbf M(T)$ is the mass and $|T|$ the varifold of a cycle $T$, $\mathcal F$ is the flat norm, $\mathbf F$ is Pitts' metric on varifolds, and $\lambda$ is the cohomology class of degree $n-m\ge1$ that defines sweepouts. It lives on the path component of zero in $\mathcal Z$, where all sweepouts take their values. The argument is that of Lusternik and Schnirelmann. For hypersurfaces see \cite[Theorem 6.1]{MN}.
+\medskip\noindent\textbf{Widths are pairwise different.} The idea for Theorem~\ref{widths}(c) is a Lusternik--Schnirelmann push-off: assuming $\omega_p(g)=\omega_{p+1}(g)=\omega$, only finitely many cycles are supported on the unique varifold $V_p(g)$, so the cohomology class $\lambda$ vanishes on a small neighborhood of $V_p(g)$. Cutting that neighborhood out of an almost-optimal $(p+1)$-sweepout leaves a $p$-sweepout bounded away from $V_p(g)$ whose stationary mass-$\omega$ limits fail to be almost minimizing, and the localized deformation below pushes its mass strictly below $\omega$.
 
-We record the two deformation inputs from \cite{DE}, for the fixed
+We use the notation of \cite[Sections 2 and 4]{DE}: $\mathcal Z$ is the space of mod $2$ integral $m$-cycles, $\mathbf M(T)$ is the mass and $|T|$ the varifold of a cycle $T$, $\mathcal F$ is the flat norm, $\mathbf F$ is Pitts' metric on varifolds, and $\lambda$ is the cohomology class of degree $n-m\ge1$ that defines sweepouts. It lives on the path component of zero in $\mathcal Z$, where all sweepouts take their values. In the proof below we invoke the standard Almgren--Pitts tools recorded in \cite{DE}: existence of low-mass cubical sweepouts \cite[(D)]{DE}, flat-homotopy stability \cite[(T3)]{DE}, tightening \cite[(T4)]{DE}, and mass-continuous interpolation \cite[(T1)]{DE}. For hypersurfaces see \cite[Theorem 6.1]{MN}.
+
+We record the two deformation results from \cite{DE}, for the fixed
 metric $g$. For an integer $b\ge1$ put
 \[
  N_b=2(n-m)b+1,\qquad c_b=3^{N_b}.
@@ -331,6 +409,8 @@ Apply \cite[Proposition 4.2]{DE} to the restriction of $\Phi_j'$ to $Z_j$ with $
 \end{proof}
 
 \section{Equidistribution}
+Uniqueness in Theorem~\ref{widths}(a) together with \eqref{T} makes each map $g\mapsto V_p(g)$ continuous on $\U$. This turns the prevalent equidistribution condition of \cite{DE} into a countable intersection of open conditions on $\U$, proving Theorem~\ref{equi}.
+
 \begin{proof}[Proof of Theorem~\ref{equi}]
 We use the proof of \cite[Theorem 1.1]{DE}. It is based on the Weyl law for the widths, which for $m=n-1$ is due to Liokumovich, Marques and Neves \cite{LMN} and for $m=1$ to Guth and Liokumovich \cite{GL} and Staffa \cite{Staffa}. Allowing sweepouts in all mod $2$ cycles rather than only those in
 the path component of zero can give smaller individual widths.
@@ -370,22 +450,41 @@ containment in our $\Sc_m(g)$ and uniqueness.
 Let $\U'=\U\cap\mathcal G$. For $g\in\U$ the only choice is $V=V_p(g)$. So for $g\in\U'$ there are $p_i\to\infty$ as in Theorem~\ref{equi} by \cite[Lemma 5.1]{DE}. It remains to show that $\U'$ is residual. By Section 3 the set $\U$ is a countable intersection of open sets. By \eqref{T} and uniqueness the maps $g\mapsto V_p(g)$ are continuous on $\U$. So for fixed $i$, $j$ the metrics $g\in\U$ for which some finite convex combination $\lambda$ of the measures $V_p(g)/\omega_p(g)$, $p\ge j$, satisfies $d(g,\lambda)<1/i$ form a relatively open subset of $\U$. Hence $\U'$ is a countable intersection of open subsets of $\Met$. Its complement is an $F_\sigma$ set, hence Borel, and it is contained in a shy Borel set. So it is shy itself, because the same measure $\mu$ gives every translate of it measure zero. Hence $\U'$ is dense, and therefore residual.
 \end{proof}
 
-\section{Remarks}
-\begin{remark}[Local form]
-Fix $g_0\in\Met$ and an open set $U\subset M$, and consider only the metrics $g_0+h$, where $h$ vanishes outside $U$. The same proof, with tensors $k_i$ that vanish outside $U$, shows the following for almost every such metric and for a residual set of them: if $\sum_ac_a\mass{V_a}=0$ as in \eqref{indep}, then $\sum_ac_aV_a=0$ over $U$.
-\end{remark}
-\begin{remark}[Other min-max values]
-The proof of Theorem~\ref{widths} (a) and (b) uses only that $\omega_p$ is locally Lipschitz along smooth paths, that $\Tc_p(g)$ is never empty, and \eqref{T}. So it applies to other min-max values of length or area, if they are the masses of elements of $\Sc_m(g)$ for which these properties hold.
-\end{remark}
-\begin{remark}[Singular varifolds]
-We do not know whether Theorem~\ref{widths} (a) holds for $2\le m\le n-2$, or for $m=n-1$ and $n\ge8$, if $\Sc_m(g)$ is replaced by the set of all stationary integral $m$-varifolds. The widths are then realized by varifolds that may be singular, and we know of no description of the stationary varifolds near a singular one by finitely many parameters. This is the only place where the proof of (a) fails for the class of varifolds in \cite[Section 2]{DE}. For (c) one also needs that only finitely many cycles are supported in the support of $V$.
-\end{remark}
-\begin{remark}[Nondegeneracy]
-Corollary~\ref{cors} (d) excludes smooth families of closed minimal immersions with varying varifolds for $g\in\U$. We do not claim that Jacobi fields are excluded. For residual sets of metrics this is White's theorem.
-\end{remark}
+\section{Discussion}
+\noindent\textbf{Local perturbations.}
+Fix $g_0\in\Met$ and an open set $U\subset M$, and consider only metrics $g_0+h$ where $h$ vanishes outside $U$. The proof of Theorem~\ref{main}, with tensors $k_i$ supported in $U$, shows for almost every such metric and for a residual set of them that if $\sum_ac_a\mass{V_a}=0$ as in \eqref{indep}, then $\sum_ac_aV_a=0$ over $U$.
+
+\medskip\noindent\textbf{Other min-max values.}
+The proof of Theorem~\ref{widths} (a) and (b) uses only that $\omega_p$ is locally Lipschitz along smooth paths, that $\Tc_p(g)$ is nonempty, and the compactness property \eqref{T}. It therefore applies to other min-max values of length or area whenever they are realized by elements of $\Sc_m(g)$ satisfying these properties.
+
+\medskip\noindent\textbf{Singular varifolds.}
+We do not know whether Theorem~\ref{widths} (a) holds for $2\le m\le n-2$, or for $m=n-1$ and $n\ge8$, if $\Sc_m(g)$ is replaced by the set of all stationary integral $m$-varifolds. In those ranges the widths are realized by varifolds that may have singular sets, and we have no finite-parameter local description like Lemma~\ref{charts} near a singular stationary varifold. This is the only place where the proof of Theorem~\ref{widths} (a) stops for the varifold class in \cite[Section 2]{DE}. For part (c), one also needs that only finitely many mod $2$ cycles are supported in the support of $V$.
+
+\medskip\noindent\textbf{Nondegeneracy and multiplicity one.}
+Corollary~\ref{cors} (d) rules out smooth families of closed minimal immersions with varying varifolds for $g\in\U$, though we do not claim that nontrivial normal Jacobi fields are excluded. For residual sets of metrics nondegeneracy is White's bumpy metrics theorem \cite{White,White2}; on the residual intersection of $\U$ with bumpy metrics when $m=n-1$ and $3\le n\le 7$, Zhou's multiplicity one theorem \cite{Zhou} and Marques--Neves \cite{MNM} imply that each unique varifold $V_p(g)$ is a (possibly disconnected) two-sided, multiplicity-one embedded minimal hypersurface of total Morse index $p$.
+
+\begin{conjecture}[Simple widths in singular dimensions and codimensions]\label{conj:singular}
+Let $M$ be a closed connected smooth $n$-manifold, and let $2\le m\le n-2$, or $m=n-1$ and $n\ge 8$. For almost every metric $g\in\Met$, and for a residual set of metrics, the widths satisfy $\omega_p^m(g)<\omega_{p+1}^m(g)$ for every $p\ge 1$, and each $\omega_p^m(g)$ is realized by a unique varifold in the min-max class $\mathcal V_p(g)$ of \cite[Section 2]{DE}.
+\end{conjecture}
+Settling Conjecture~\ref{conj:singular} reduces to constructing finite-parameter critical-value charts (an analogue of Lemma~\ref{charts}) near singular stationary integral varifolds and verifying finiteness of mod $2$ cycles supported in their supports.
+
+\begin{conjecture}[Prevalence of bumpy metrics]\label{conj:bumpy}
+The set of bumpy metrics on $M$---metrics for which no closed minimal immersion of dimension $1\le m\le n-1$ admits a nontrivial normal Jacobi field---has shy complement in $\Met$ and in every conformal class.
+\end{conjecture}
+Corollary~\ref{cors} (d) already rules out one-parameter families of distinct minimal varifolds for almost every metric. Conjecture~\ref{conj:bumpy} asks whether the infinitesimal nondegeneracy of Abraham, Anosov, and White \cite{Abr,Anosov,White,White2} likewise holds in the sense of prevalence.
+
+\begin{question}[Quantitative separation of areas and widths]\label{q:gaps}
+For almost every metric $g\in\U$, what quantitative lower bounds hold for the consecutive width gaps $\omega_{p+1}^m(g)-\omega_p^m(g)$ as $p\to\infty$, and for nontrivial linear forms $\bigl|\sum_ac_a\mass{V_a}\bigr|$ ($\sum_ac_aV_a\ne 0$) with bounded areas and bounded integer coefficients $|c_a|\le H$?
+\end{question}
+For closed geodesics on negatively curved manifolds, Dolgopyat and Jakobson \cite{DJ} showed that arbitrarily small length-spectrum gaps are Baire-generic while suggesting that gaps remain controlled for almost every metric. Open Question~\ref{q:gaps} raises the corresponding spacing problem for minimal submanifold areas and min-max widths.
+
+\begin{question}[Equidistribution without averaging or repetitions]\label{q:scarring}
+For $g\in\U'$ as in Theorem~\ref{equi}, does the full sequence of unique varifolds $V_p(g)$ become equidistributed as $p\to\infty$ without Ces\`aro averaging or repeated indices, or can scarring subsequences persist for almost every metric?
+\end{question}
+Marques, Neves and Song \cite[Section 1]{MNS} asked when single minimal hypersurfaces equidistribute without averaging, and Song and Zhou \cite{SZ} constructed generic scarring sequences along stable hypersurfaces. Whether the canonical sequence $V_p(g)$ avoids scarring for almost every metric remains open.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}\small
 \bibitem{Abr} R. Abraham, Bumpy metrics, Global Analysis, Proc. Sympos. Pure Math. 14, Amer. Math. Soc., 1970, 1--3.
@@ -395,29 +494,35 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{Breuning} P. Breuning, Immersions with bounded second fundamental form, J. Geom. Anal. 25 (2015), 1344--1386.
 \bibitem{CM} O. Chodosh, C. Mantoulidis, The $p$-widths of a surface, Publ. Math. Inst. Hautes \'Etudes Sci. 137 (2023), 245--342.
 \bibitem{Chr} J. P. R. Christensen, On sets of Haar measure zero in abelian Polish groups, Israel J. Math. 13 (1972), 255--260.
-\bibitem{DE} D. Goel, Density and equidistribution of minimal submanifolds in every codimension for almost every metric, preprint, 2026, doi:10.5281/zenodo.25530726.
 \bibitem{DJ} D. Dolgopyat, D. Jakobson, On small gaps in the length spectrum, J. Mod. Dyn. 10 (2016), 339--352.
+\bibitem{DE} D. Goel, Density and equidistribution of minimal submanifolds in every codimension for almost every metric, preprint, December 2026, \href{https://hexagonmath.org/2612.08328}{hexagonmath.org/2612.08328} and \href{https://doi.org/10.5281/zenodo.25530726}{doi:10.5281/zenodo.25530726}
 \bibitem{Gromov} M. Gromov, Dimension, nonlinear spectra and width, Lecture Notes in Math. 1317, Springer, 1988, 132--184.
 \bibitem{Guth} L. Guth, Minimax problems related to cup powers and Steenrod squares, Geom. Funct. Anal. 18 (2009), 1917--1987.
 \bibitem{GL} L. Guth, Y. Liokumovich, Parametric inequalities and Weyl law for the volume spectrum, Geom. Topol. 29 (2025), 863--902.
 \bibitem{HSY} B. R. Hunt, T. Sauer, J. A. Yorke, Prevalence: a translation-invariant ``almost every'' on infinite-dimensional spaces, Bull. Amer. Math. Soc. 27 (1992), 217--238.
 \bibitem{IMN} K. Irie, F. C. Marques, A. Neves, Density of minimal hypersurfaces for generic metrics, Ann. of Math. 187 (2018), 963--972.
-\bibitem{JZ} X. Jiao, H. Zhu, Interlacing of the volume and half-volume spectra, arXiv:2611.07801.
+\bibitem{JZ} X. Jiao, H. Zhu, Interlacing of the volume and half-volume spectra, preprint, 2026, arXiv:2611.07801.
 \bibitem{Langer} J. Langer, A compactness theorem for surfaces with $L_p$-bounded second fundamental form, Math. Ann. 270 (1985), 223--234.
 \bibitem{LS} X. Li, B. Staffa, On the equidistribution of closed geodesics and geodesic nets, Trans. Amer. Math. Soc. 376 (2023), 8825--8855.
 \bibitem{LMN} Y. Liokumovich, F. C. Marques, A. Neves, Weyl law for the volume spectrum, Ann. of Math. 187 (2018), 933--961.
+\bibitem{LiokStaffa} Y. Liokumovich, B. Staffa, Generic density of geodesic nets, Selecta Math. (N.S.) 30 (2024), art. 14.
 \bibitem{MN} F. C. Marques, A. Neves, Existence of infinitely many minimal hypersurfaces in positive Ricci curvature, Invent. Math. 209 (2017), 577--616.
 \bibitem{MNI} F. C. Marques, A. Neves, Morse index and multiplicity of min-max minimal hypersurfaces, Camb. J. Math. 4 (2016), 463--511.
 \bibitem{MNM} F. C. Marques, A. Neves, Morse index of multiplicity one min-max minimal hypersurfaces, Adv. Math. 378 (2021), 107527.
 \bibitem{MNS} F. C. Marques, A. Neves, A. Song, Equidistribution of minimal hypersurfaces for generic metrics, Invent. Math. 216 (2019), 421--443.
-\bibitem{Maz} L. Mazurowski, CMC doublings of minimal surfaces via min-max, J. Geom. Anal. 32 (2022), 104, arXiv:2010.01094.
+\bibitem{Maz} L. Mazurowski, CMC doublings of minimal surfaces via min-max, J. Geom. Anal. 32 (2022), 104.
 \bibitem{Pitts} J. T. Pitts, Existence and regularity of minimal surfaces on Riemannian manifolds, Princeton University Press, 1981.
 \bibitem{SS} R. Schoen, L. Simon, Regularity of stable minimal hypersurfaces, Comm. Pure Appl. Math. 34 (1981), 741--797.
 \bibitem{Sharp} B. Sharp, Compactness of minimal hypersurfaces with bounded index, J. Differential Geom. 106 (2017), 317--339.
-\bibitem{Staffa} B. Staffa, Weyl law for $1$-cycles, arXiv:2410.23192.
-\bibitem{StaffaB} B. Staffa, Bumpy metrics theorem for geodesic nets, J. Topol. Anal. 17 (2025), 1013--1044, arXiv:2107.12446.
+\bibitem{Song} A. Song, Existence of infinitely many minimal hypersurfaces in closed manifolds, Ann. of Math. 197 (2023), 859--895.
+\bibitem{SZ} A. Song, X. Zhou, Generic scarring for minimal hypersurfaces along stable hypersurfaces, Geom. Funct. Anal. 31 (2021), 948--980.
+\bibitem{Staffa} B. Staffa, Weyl law for $1$-cycles, preprint, 2024, arXiv:2410.23192.
+\bibitem{StaffaB} B. Staffa, Bumpy metrics theorem for geodesic nets, J. Topol. Anal. 17 (2025), 1013--1044.
 \bibitem{Uhl} K. Uhlenbeck, Generic properties of eigenfunctions, Amer. J. Math. 98 (1976), 1059--1078.
 \bibitem{White} B. White, The space of minimal submanifolds for varying Riemannian metrics, Indiana Univ. Math. J. 40 (1991), 161--200.
 \bibitem{White2} B. White, On the bumpy metrics theorem for minimal submanifolds, Amer. J. Math. 139 (2017), 1149--1155.
+\bibitem{Yau} S.-T. Yau, Problem section, Seminar on Differential Geometry, Ann. of Math. Stud. 102, Princeton University Press, 1982, 669--706.
+\bibitem{Zhou} X. Zhou, On the multiplicity one conjecture in min-max theory, Ann. of Math. 192 (2020), 767--820.
 \end{thebibliography}
+
 \end{document}
