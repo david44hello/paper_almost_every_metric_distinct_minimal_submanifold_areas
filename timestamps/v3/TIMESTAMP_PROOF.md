@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-28 13:13:42 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `6bc809db98d3c8e2929c5329d46cd00443e11948b74b8d0de87b966054de2e9f`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-28 13:13:36 UTC** (signed by DigiCert, serial `0x44A9DE480A4D043BEEB95211C56B434A`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-28 13:13 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #982005 at 2026-12-28 13:25:17 UTC** (block hash `00000000000000000001dfc5bfbcfa87080d145adc35c579ca10a22eacb65390`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `6bc809db98d3c8e2929c5329d46cd00443e11948b74b8d0de87b966054de2e9f`) at **`2026-12-28 13:13:36 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf.tsr` certifies `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf` (SHA-256 `27b35cb927653884c9351f91f5ec668de036f2b81701ad23d13eceb1fce29f2b`) at **`2026-12-28 13:13:36 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `6bc809db98d3c8e2929c5329d46cd00443e11948b74b8d0de87b966054de2e9f`) — **Pending Bitcoin confirmation — submitted 2026-12-28 13:13 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf.ots` certifies `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf` (SHA-256 `27b35cb927653884c9351f91f5ec668de036f2b81701ad23d13eceb1fce29f2b`) — **Pending Bitcoin confirmation — submitted 2026-12-28 13:13 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `6bc809db98d3c8e2929c5329d46cd00443e11948b74b8d0de87b966054de2e9f`) — **Confirmed in Bitcoin block #982005 at `2026-12-28 13:25:17 UTC`** (block `00000000000000000001dfc5bfbcfa87080d145adc35c579ca10a22eacb65390`).
+- **OpenTimestamps (`.ots`):** `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf.ots` certifies `almost_every_metric_distinct_minimal_submanifold_areas_v3.pdf` (SHA-256 `27b35cb927653884c9351f91f5ec668de036f2b81701ad23d13eceb1fce29f2b`) — **Confirmed in Bitcoin block #982005 at `2026-12-28 13:25:17 UTC`** (block `00000000000000000001dfc5bfbcfa87080d145adc35c579ca10a22eacb65390`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25713779
